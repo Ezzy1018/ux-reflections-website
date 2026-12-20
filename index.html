@@ -3,23 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <title>UX Reflections® — Independent Product UX &amp; Web Design Studio</title>
-  <meta name="description" content="UX Reflections is an independent design studio in India shaping websites, landing pages, and practical UX audits with quiet conviction. Working with founders worldwide.">
+  <meta name="theme-color" content="#020203">
+  <meta name="color-scheme" content="dark">
+  <title>UX Reflections® — Independent Digital Experience Studio</title>
+  <meta name="description" content="UX Reflections is an independent digital experience studio shaping thoughtful products, intuitive interfaces, and distinctive websites for ambitious businesses worldwide.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta name="author" content="UX Reflections">
   <link rel="canonical" href="https://ankit-digital-experience-studio.vercel.app/">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="UX Reflections">
-  <meta property="og:title" content="UX Reflections® — Digital work with quiet conviction">
-  <meta property="og:description" content="Independent UX &amp; website design studio for landing pages, 5–7 page company websites, and practical UX audits.">
+  <meta property="og:title" content="UX Reflections® — Independent Digital Experience Studio">
+  <meta property="og:description" content="Thoughtful products, intuitive interfaces, website experiences, UX audits, and design engineering for ambitious businesses worldwide.">
   <meta property="og:url" content="https://ankit-digital-experience-studio.vercel.app/">
+  <meta property="og:image" content="https://ankit-digital-experience-studio.vercel.app/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="UX Reflections — Independent Digital Experience Studio">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="UX Reflections® — Independent UX &amp; Web Design Studio">
-  <meta name="twitter:description" content="Websites, landing pages, and UX audits crafted directly in India, working worldwide.">
+  <meta name="twitter:title" content="UX Reflections® — Independent Digital Experience Studio">
+  <meta name="twitter:description" content="Product design, websites, UX audits, and design engineering crafted in India for clients worldwide.">
+  <meta name="twitter:image" content="https://ankit-digital-experience-studio.vercel.app/assets/og-image.png">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020203'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f4f4f6'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,15 +46,39 @@
         "inLanguage": "en"
       },
       {
+        "@type": "Organization",
+        "@id": "https://ankit-digital-experience-studio.vercel.app/#organization",
+        "name": "UX Reflections",
+        "url": "https://ankit-digital-experience-studio.vercel.app/",
+        "logo": "https://ankit-digital-experience-studio.vercel.app/assets/social-avatar.png",
+        "email": "mailto:hello@uxreflections.studio",
+        "description": "Independent digital experience studio shaping thoughtful products, intuitive interfaces, and distinctive digital experiences for ambitious businesses."
+      },
+      {
         "@type": "ProfessionalService",
         "@id": "https://ankit-digital-experience-studio.vercel.app/#studio",
         "name": "UX Reflections",
         "url": "https://ankit-digital-experience-studio.vercel.app/",
+        "image": "https://ankit-digital-experience-studio.vercel.app/assets/og-image.png",
         "email": "mailto:hello@uxreflections.studio",
-        "description": "Independent UX and website design studio helping startups and growing businesses with landing pages, company websites, and practical UX audits.",
+        "description": "Independent digital experience studio specializing in product design, website experiences, UX audits, and design engineering.",
         "areaServed": "Worldwide",
-        "priceRange": "₹10,000–₹35,000 / €229–€1,299 / $249–$1,499",
-        "serviceType": ["Landing page design and development", "Company website design and development", "UX audit and usability review"]
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "IN"
+        },
+        "priceRange": "₹10,000–₹35,000+ / €229–€1,299+ / $249–$1,499+",
+        "serviceType": ["Product design", "Website experiences", "UX audits", "Design engineering"],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Studio Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Product design", "url": "https://ankit-digital-experience-studio.vercel.app/services/product-design.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website experiences", "url": "https://ankit-digital-experience-studio.vercel.app/services/website-experiences.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "UX audits", "url": "https://ankit-digital-experience-studio.vercel.app/services/ux-audits.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Design engineering", "url": "https://ankit-digital-experience-studio.vercel.app/services/design-engineering.html" } }
+          ]
+        }
       },
       {
         "@type": "FAQPage",
@@ -62,7 +94,7 @@
   }
   </script>
 </head>
-<body>
+<body data-root="">
 <!--
 DIRECTION CONTRACT
 THESIS: UX Reflections delivers a restrained luxury monochrome obsidian interface — smoked glass surfaces with soft internal ash-gray diffusion and fine strokes, zero colored gradients, interactive 3D WebGL frosted glass ovals, and monumental Swiss neo-grotesque typography.
@@ -88,15 +120,15 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       </a>
       <div class="nav-links">
         <a href="#work">Work</a>
-        <a href="#clarity">Clarity lab</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#studio">Studio</a>
+        <a href="#capabilities">Services</a>
+        <a href="studio.html">Studio</a>
+        <a href="insights/index.html">Insights</a>
         <a href="#pricing">Scope</a>
       </div>
       <div class="nav-right">
         <span class="nav-clock">IST <b data-clock="Asia/Kolkata">--:--</b></span>
         <button class="btn btn-lime btn-nav" type="button" data-open-contact>Start a project</button>
-        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"><span></span><span></span></button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
       </div>
     </nav>
   </header>
@@ -106,11 +138,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <section class="hero" id="top">
       <div class="hero-content">
         <h1 class="hero-title">
-          <span class="line"><span>We shape</span></span>
-          <span class="line"><span>digital work with</span></span>
+          <span class="line"><span>Digital products</span></span>
+          <span class="line"><span>&amp; interfaces with</span></span>
           <span class="line"><span><em>quiet conviction.</em></span></span>
         </h1>
-        <p class="hero-sub">Independent product UX and web studio. One pair of senior hands, zero account layers — crafted for founders who care how their product feels the moment someone lands.</p>
+        <p class="hero-sub">UX Reflections is an independent digital experience studio shaping thoughtful products, intuitive interfaces, and distinctive websites for ambitious businesses worldwide.</p>
         <div class="hero-actions">
           <button class="btn btn-lime" type="button" data-open-contact>
             Start a conversation
@@ -123,9 +155,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       </div>
 
       <div class="hero-bottom">
-        <span>19.07° N · 72.87° E — India, working worldwide</span>
+        <span>India · Working with teams worldwide</span>
         <span class="hero-scroll">Scroll <span class="scroll-line" aria-hidden="true"><i></i></span></span>
-        <span>Landing pages · Websites · UX audits</span>
+        <span>Product design · Websites · UX audits · Engineering</span>
       </div>
     </section>
 
@@ -195,7 +227,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <span class="plate-sector">Product UX · Flow simplification</span>
               <h3>Vayana —<br>Loan origination</h3>
               <p>Turning a dense business lending application into guided checkpoints with honest progress cues and zero surprise errors at the finish line.</p>
-              <span class="plate-cta">Inspect the thinking →</span>
+              <div class="plate-actions">
+                <span class="plate-cta">Quick inspect →</span>
+                <a class="plate-link" href="work/vayana-loan-origination.html">Full case study</a>
+              </div>
             </div>
           </article>
 
@@ -241,7 +276,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <span class="plate-sector">Mobility · Information hierarchy</span>
               <h3>Tata Motors —<br>Fleetverse</h3>
               <p>Reordering high-density telemetry so teams isolate urgent vehicle exceptions instantly without drowning in routine operational noise.</p>
-              <span class="plate-cta">Inspect the thinking →</span>
+              <div class="plate-actions">
+                <span class="plate-cta">Quick inspect →</span>
+                <a class="plate-link" href="work/tata-motors-fleetverse.html">Full case study</a>
+              </div>
             </div>
           </article>
 
@@ -283,7 +321,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               <span class="plate-sector">Content platform · UX review</span>
               <h3>Rediff —<br>Experience review</h3>
               <p>Untangling competing links and crowded navigation into a clear editorial rhythm readers can actually scan on desktop and mobile.</p>
-              <span class="plate-cta">Inspect the thinking →</span>
+              <div class="plate-actions">
+                <span class="plate-cta">Quick inspect →</span>
+                <a class="plate-link" href="work/rediff-experience-review.html">Full case study</a>
+              </div>
             </div>
           </article>
         </div>
@@ -366,19 +407,19 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           <div class="cap-list">
             <div class="cap-item is-open">
               <button class="cap-toggle" type="button" aria-expanded="true">
-                <span class="cap-name">Landing pages &amp; one-pagers</span>
-                <span class="cap-meta">5–8 days</span>
+                <span class="cap-name">Product design</span>
+                <span class="cap-meta">Scoped</span>
                 <span class="cap-plus" aria-hidden="true"></span>
               </button>
-              <div class="cap-panel"><div class="cap-panel-in"><p>A sharp, story-led page designed to explain what you do inside five seconds and turn curiosity into real project enquiries.</p></div></div>
+              <div class="cap-panel"><div class="cap-panel-in"><p>Thoughtful workflows, interface systems, and interaction design for startups and product teams building or refining digital products. <a class="plate-link" href="services/product-design.html" style="margin-left:8px;">Explore service →</a></p></div></div>
             </div>
             <div class="cap-item">
               <button class="cap-toggle" type="button" aria-expanded="false">
-                <span class="cap-name">Company websites</span>
-                <span class="cap-meta">12–18 days</span>
+                <span class="cap-name">Website experiences</span>
+                <span class="cap-meta">5–18 days</span>
                 <span class="cap-plus" aria-hidden="true"></span>
               </button>
-              <div class="cap-panel"><div class="cap-panel-in"><p>A cohesive 5–7 page home online uniting clear architecture, distinctive typography, and fast responsive engineering.</p></div></div>
+              <div class="cap-panel"><div class="cap-panel-in"><p>High-converting landing pages and cohesive 5–7 page studio websites uniting clear positioning, visual craft, and responsive engineering. <a class="plate-link" href="services/website-experiences.html" style="margin-left:8px;">Explore service →</a></p></div></div>
             </div>
             <div class="cap-item">
               <button class="cap-toggle" type="button" aria-expanded="false">
@@ -386,15 +427,15 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
                 <span class="cap-meta">4–6 days</span>
                 <span class="cap-plus" aria-hidden="true"></span>
               </button>
-              <div class="cap-panel"><div class="cap-panel-in"><p>An honest expert walkthrough uncovering friction, hierarchy drift, and hesitation — delivered as a prioritised fix roadmap.</p></div></div>
+              <div class="cap-panel"><div class="cap-panel-in"><p>An honest expert diagnostic uncovering friction, hierarchy drift, and hesitation — delivered as a prioritised fix roadmap. <a class="plate-link" href="services/ux-audits.html" style="margin-left:8px;">Explore service →</a></p></div></div>
             </div>
             <div class="cap-item">
               <button class="cap-toggle" type="button" aria-expanded="false">
-                <span class="cap-name">Motion &amp; front-end craft</span>
-                <span class="cap-meta">Built in</span>
+                <span class="cap-name">Design engineering</span>
+                <span class="cap-meta">Scoped</span>
                 <span class="cap-plus" aria-hidden="true"></span>
               </button>
-              <div class="cap-panel"><div class="cap-panel-in"><p>Tactile transitions, responsive canvases, and deliberate pacing that respect performance and reduced-motion preferences.</p></div></div>
+              <div class="cap-panel"><div class="cap-panel-in"><p>Production front-end craft, purposeful motion, and accessible component handoffs that bridge design intent and shipped code. <a class="plate-link" href="services/design-engineering.html" style="margin-left:8px;">Explore service →</a></p></div></div>
             </div>
             <div class="cap-item">
               <button class="cap-toggle" type="button" aria-expanded="false">
@@ -407,21 +448,21 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
           </div>
 
           <div class="cap-stage reveal" aria-hidden="true">
-            <div style="display:flex;justify-content:space-between;" class="mono-note"><span>Preview</span><span id="capStageLabel" style="color:var(--lime);">Landing pages</span></div>
+            <div style="display:flex;justify-content:space-between;" class="mono-note"><span>Preview</span><span id="capStageLabel" style="color:var(--lime);">Product design</span></div>
 
             <div class="cap-preview is-on">
-              <div class="cap-preview-big">First <em>impression</em><br>that converts.</div>
+              <div class="cap-preview-big">Clarity for <em>complex</em><br>digital products.</div>
               <div class="cap-preview-list">
-                <span>Positioning &amp; hierarchy <b>Included</b></span>
-                <span>Responsive design &amp; build <b>Included</b></span>
-                <span>On-page SEO metadata <b>Included</b></span>
+                <span>Workflow &amp; IA architecture <b>Included</b></span>
+                <span>Interface &amp; state design <b>Included</b></span>
+                <span>Developer-ready specs <b>Included</b></span>
               </div>
             </div>
 
             <div class="cap-preview">
               <div class="cap-preview-big">A home built to <em>outlast</em> trends.</div>
               <div class="cap-preview-list">
-                <span>5–7 custom pages <b>Scoped</b></span>
+                <span>Landing pages &amp; 5–7 page sites <b>Scoped</b></span>
                 <span>Reusable type &amp; spacing system <b>Included</b></span>
                 <span>Deployment handoff <b>Vercel / Netlify</b></span>
               </div>
@@ -439,9 +480,9 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <div class="cap-preview">
               <div class="cap-preview-big">Motion that <em>earns</em> its frame.</div>
               <div class="cap-preview-list">
-                <span>Pointer &amp; scroll choreography <b>60fps</b></span>
+                <span>Accessible front-end builds <b>Semantic</b></span>
                 <span>Reduced-motion fallbacks <b>Respected</b></span>
-                <span>Zero bloated libraries <b>Pure code</b></span>
+                <span>Performance discipline <b>CWV-first</b></span>
               </div>
             </div>
 
@@ -454,7 +495,7 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
               </div>
             </div>
 
-            <span class="mono-note">Direct senior delivery · Clean code</span>
+            <span class="mono-note">Senior-led studio delivery · Clean code</span>
           </div>
         </div>
       </div>
@@ -465,24 +506,27 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <div class="shell studio-split">
         <div class="studio-plate reveal" data-sheen>
           <span class="mono-note">Studio ethos · India / Worldwide</span>
-          <blockquote class="studio-quote">“The person who listens on day one pushes the <em>final pixel.</em>”</blockquote>
+          <blockquote class="studio-quote">“Senior judgment from first conversation to <em>shipped interface.</em>”</blockquote>
           <div class="clock-strip">
             <div><span>Mumbai</span><b data-clock="Asia/Kolkata">--:--</b></div>
             <div><span>London</span><b data-clock="Europe/London">--:--</b></div>
             <div><span>New York</span><b data-clock="America/New_York">--:--</b></div>
-            <div><span>Singapore</span><b data-clock="Asia/Singapore">--:--</b></div>
+            <div><span>Dubai</span><b data-clock="Asia/Dubai">--:--</b></div>
           </div>
         </div>
 
         <div class="studio-right reveal">
-          <h2 class="section-title">Built by hand,<br>never by <em class="is-sky">template.</em></h2>
-          <p>UX Reflections is intentionally small. There are no account managers translating your feedback, no junior handoffs behind the scenes, and no bloated discovery decks keeping your launch stuck in committee.</p>
-          <p>You get clear product thinking, art-directed visual craft, and clean front-end code — shaped directly around what makes your business credible and unmistakably yours.</p>
+          <h2 class="section-title">Senior-led studio,<br>never by <em class="is-sky">template.</em></h2>
+          <p>UX Reflections is an independent digital experience studio built for focus rather than headcount. There are no account managers translating your feedback, no junior handoffs behind the scenes, and no bloated discovery decks stalling your launch.</p>
+          <p>We combine product UX thinking, art-directed visual craft, and clean front-end engineering — shaped directly around what earns trust and moves business enquiries forward.</p>
 
           <div class="commitments">
-            <div class="commitment-row"><strong>Honest scope</strong><span>Clear deliverables and fixed ranges before any work begins.</span></div>
-            <div class="commitment-row"><strong>Sharp pacing</strong><span>Typical engagements ship in 4–18 working days, not quarters.</span></div>
-            <div class="commitment-row"><strong>Lasting handoff</strong><span>Clean, accessible, SEO-ready files you fully own.</span></div>
+            <div class="commitment-row"><strong>Honest scope</strong><span>Clear deliverables and indicative ranges before any work begins.</span></div>
+            <div class="commitment-row"><strong>Sharp pacing</strong><span>Focused sprints ship in days and weeks, not quarters.</span></div>
+            <div class="commitment-row"><strong>Lasting handoff</strong><span>Clean, accessible, SEO-ready files your team fully owns.</span></div>
+          </div>
+          <div class="sub-actions" style="margin-top:28px;">
+            <a class="quiet-link" href="studio.html">Inside the studio →</a>
           </div>
         </div>
       </div>
@@ -505,6 +549,25 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <div class="scope-ledger">
           <article class="scope-row reveal">
             <div>
+              <h3>Product design</h3>
+              <span class="scope-fit">Startups &amp; product teams improving core UX</span>
+            </div>
+            <div>
+              <p>Information architecture, multi-step workflows, interface systems, and interactive prototypes built around real user clarity.</p>
+              <div class="scope-tags"><span>UX flows</span><span>UI systems</span><span>Design specs</span></div>
+            </div>
+            <div class="scope-right">
+              <div class="scope-price" data-price-inr="Custom scope" data-price-eur="Custom scope" data-price-usd="Custom scope">Custom scope</div>
+              <div class="scope-time">Scoped after discovery</div>
+              <div class="scope-actions">
+                <a class="scope-detail-link" href="services/product-design.html">Details</a>
+                <button class="btn btn-outline btn-sm" type="button" data-open-contact data-plan="Product design">Start this scope</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="scope-row reveal">
+            <div>
               <h3>Landing pages</h3>
               <span class="scope-fit">Launches, waitlists, and focused offers</span>
             </div>
@@ -515,7 +578,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <div class="scope-right">
               <div class="scope-price" data-price-inr="₹10,000–15,000" data-price-eur="€229–349" data-price-usd="$249–399">$249–399</div>
               <div class="scope-time">Typically 5–8 working days</div>
-              <button class="btn btn-outline btn-sm" type="button" data-open-contact data-plan="Landing page">Start this scope</button>
+              <div class="scope-actions">
+                <a class="scope-detail-link" href="services/website-experiences.html">Details</a>
+                <button class="btn btn-outline btn-sm" type="button" data-open-contact data-plan="Landing page">Start this scope</button>
+              </div>
             </div>
           </article>
 
@@ -531,7 +597,10 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <div class="scope-right">
               <div class="scope-price" data-price-inr="₹25,000–35,000" data-price-eur="€899–1,299" data-price-usd="$999–1,499">$999–1,499</div>
               <div class="scope-time">Typically 12–18 working days</div>
-              <button class="btn btn-lime btn-sm" type="button" data-open-contact data-plan="Company website">Start this scope</button>
+              <div class="scope-actions">
+                <a class="scope-detail-link" href="services/website-experiences.html">Details</a>
+                <button class="btn btn-lime btn-sm" type="button" data-open-contact data-plan="Company website">Start this scope</button>
+              </div>
             </div>
           </article>
 
@@ -547,7 +616,29 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
             <div class="scope-right">
               <div class="scope-price" data-price-inr="₹15,000–25,000" data-price-eur="€279–449" data-price-usd="$299–499">$299–499</div>
               <div class="scope-time">Typically 4–6 working days</div>
-              <button class="btn btn-outline btn-sm" type="button" data-open-contact data-plan="UX audit">Start this scope</button>
+              <div class="scope-actions">
+                <a class="scope-detail-link" href="services/ux-audits.html">Details</a>
+                <button class="btn btn-outline btn-sm" type="button" data-open-contact data-plan="UX audit">Start this scope</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="scope-row reveal">
+            <div>
+              <h3>Design engineering</h3>
+              <span class="scope-fit">Teams bridging design craft &amp; production code</span>
+            </div>
+            <div>
+              <p>Responsive front-end implementation, accessible component polish, purposeful motion, and Core Web Vitals optimization.</p>
+              <div class="scope-tags"><span>Clean HTML/CSS/JS</span><span>Accessibility QA</span><span>CWV tuning</span></div>
+            </div>
+            <div class="scope-right">
+              <div class="scope-price" data-price-inr="Custom scope" data-price-eur="Custom scope" data-price-usd="Custom scope">Custom scope</div>
+              <div class="scope-time">Project or ongoing partnership</div>
+              <div class="scope-actions">
+                <a class="scope-detail-link" href="services/design-engineering.html">Details</a>
+                <button class="btn btn-outline btn-sm" type="button" data-open-contact data-plan="Design engineering">Start this scope</button>
+              </div>
             </div>
           </article>
         </div>
@@ -608,17 +699,23 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
         <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span><span>UX Reflections<sup>®</sup></span></a>
         <div class="footer-links">
           <a href="#work">Work</a>
-          <a href="#clarity">Clarity lab</a>
-          <a href="#capabilities">Capabilities</a>
-          <a href="#studio">Studio</a>
-          <a href="#pricing">Scope</a>
-          <a href="mailto:hello@uxreflections.studio">Email</a>
+          <a href="services/product-design.html">Product design</a>
+          <a href="services/website-experiences.html">Websites</a>
+          <a href="services/ux-audits.html">UX audits</a>
+          <a href="services/design-engineering.html">Engineering</a>
+          <a href="studio.html">Studio</a>
+          <a href="insights/index.html">Insights</a>
+          <a href="contact.html">Contact</a>
         </div>
       </div>
       <div class="footer-word" aria-hidden="true">UX Reflections</div>
       <div class="footer-bottom">
-        <span>© <span id="year"></span> UX Reflections®. Made with intent.</span>
-        <span>India · Working worldwide</span>
+        <span>© <span id="year"></span> UX Reflections®. Independent digital experience studio.</span>
+        <div class="footer-meta-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="mailto:hello@uxreflections.studio">hello@uxreflections.studio</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -631,17 +728,18 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     </div>
     <nav class="mm-links" aria-label="Mobile navigation">
       <a href="#work">Work</a>
-      <a href="#clarity">Clarity lab</a>
-      <a href="#capabilities">Capabilities</a>
-      <a href="#studio">Studio</a>
+      <a href="#capabilities">Services</a>
+      <a href="studio.html">Studio</a>
+      <a href="insights/index.html">Insights</a>
       <a href="#pricing">Scope</a>
+      <a href="contact.html">Contact</a>
     </nav>
     <button class="btn btn-lime" type="button" data-open-contact>Start a conversation</button>
   </div>
 
   <!-- Case-Study Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="drawer" id="case-drawer" role="dialog" aria-modal="true" aria-hidden="true">
+  <aside class="drawer" id="case-drawer" role="dialog" aria-modal="true" aria-labelledby="case-drawer-title" aria-hidden="true">
     <div class="drawer-header">
       <span class="drawer-header-meta" id="case-drawer-meta">Selected experience</span>
       <button class="drawer-close" type="button" data-drawer-close aria-label="Close drawer">
@@ -650,8 +748,11 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     </div>
     <div class="drawer-body" id="case-drawer-body"></div>
     <div class="drawer-footer">
-      <span class="drawer-cta-note">Facing a similar UX problem?</span>
-      <button class="btn btn-lime btn-sm" type="button" data-open-contact data-plan="UX audit">Discuss an audit</button>
+      <span class="drawer-cta-note">Want the full breakdown?</span>
+      <div class="drawer-footer-actions">
+        <a class="btn btn-outline btn-sm" id="case-drawer-full" href="work/vayana-loan-origination.html">Full case study</a>
+        <button class="btn btn-lime btn-sm" type="button" data-open-contact data-plan="UX audit">Discuss a project</button>
+      </div>
     </div>
   </aside>
 
@@ -661,36 +762,69 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
       <button class="contact-close" id="contactClose" type="button" aria-label="Close"><span></span><span></span></button>
       <div class="contact-left">
         <span class="brand-dot" aria-hidden="true"></span>
-        <h3 id="contactTitle">Let’s build something <em>memorable.</em></h3>
-        <p>Share a short note about what you are launching or fixing. Direct reply, no scripts.</p>
+        <h3 id="contactTitle">Start a studio <em>conversation.</em></h3>
+        <p>Share a short note about what you are launching or fixing. Expect a direct reply within 1–2 working days — no sales scripts.</p>
         <div class="contact-direct">
           <span class="mono-note">Email directly</span>
           <a href="mailto:hello@uxreflections.studio">hello@uxreflections.studio</a>
+          <div class="channel-row">
+            <a data-channel-schedule href="#" target="_blank" rel="noopener noreferrer" hidden>Book discovery call</a>
+            <a data-channel-whatsapp href="#" target="_blank" rel="noopener noreferrer" hidden>WhatsApp</a>
+            <a href="contact.html">Open full enquiry page</a>
+          </div>
         </div>
       </div>
-      <form class="contact-right" id="contactForm">
-        <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" placeholder="Jane Doe"></div>
-        <div class="field"><label for="cf-company">Company or URL (optional)</label><input id="cf-company" name="company" type="text" placeholder="example.com"></div>
-        <div class="field">
-          <label for="cf-plan">Scope</label>
-          <select id="cf-plan" name="plan">
-            <option value="Landing page / one-pager">Landing page / one-pager</option>
-            <option value="Company website (5–7 pages)">Company website (5–7 pages)</option>
-            <option value="UX audit">UX audit</option>
-            <option value="Custom scope">Something custom</option>
-          </select>
+      <form class="contact-right" id="contactForm" data-enquiry-form novalidate>
+        <div class="hp-field" aria-hidden="true"><label for="cf-website">Website</label><input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="field-row">
+          <div class="field"><label for="cf-name">Name *</label><input id="cf-name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe"><span class="field-error">Please enter your name.</span></div>
+          <div class="field"><label for="cf-email">Work email *</label><input id="cf-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"><span class="field-error">Please enter a valid email.</span></div>
         </div>
-        <div class="field"><label for="cf-message">Brief context</label><textarea id="cf-message" name="message" placeholder="What should this solve?"></textarea></div>
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-plan">Service / scope</label>
+            <select id="cf-plan" name="plan">
+              <option value="Product design">Product design</option>
+              <option value="Landing page">Landing page / one-pager</option>
+              <option value="Company website">Company website (5–7 pages)</option>
+              <option value="UX audit">UX audit</option>
+              <option value="Design engineering">Design engineering</option>
+              <option value="Custom scope">Something custom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cf-budget">Budget range</label>
+            <select id="cf-budget" name="budget" data-budget-select>
+              <option value="">Select indicative range</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="cf-company">Company or URL</label><input id="cf-company" name="company" type="text" autocomplete="organization" placeholder="example.com"></div>
+          <div class="field">
+            <label for="cf-timeline">Timeline</label>
+            <select id="cf-timeline" name="timeline">
+              <option value="ASAP (1–2 weeks)">ASAP (1–2 weeks)</option>
+              <option value="This month">This month</option>
+              <option value="Next 1–2 months">Next 1–2 months</option>
+              <option value="Flexible">Flexible / exploring</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="cf-message">Brief context *</label><textarea id="cf-message" name="message" required placeholder="What should this project clarify, improve, or launch?"></textarea><span class="field-error">Share a short sentence about your goals.</span></div>
+        <div class="form-status" data-form-status role="status" aria-live="polite"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn btn-lime" type="submit" style="flex:1;height:46px;box-shadow:none;">Open email draft</button>
-          <button class="btn btn-outline" type="button" id="copyBriefBtn" style="height:46px;">Copy brief</button>
+          <button class="btn btn-lime" type="submit" style="flex:1;height:46px;box-shadow:none;">Send enquiry brief</button>
+          <button class="btn btn-outline" type="button" id="copyBriefBtn" data-copy-brief style="height:46px;">Copy brief</button>
         </div>
+        <p class="form-privacy">By submitting, you agree to our <a href="privacy.html">privacy policy</a>. We never share enquiry details.</p>
       </form>
     </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="config.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

@@ -7,12 +7,48 @@
 (() => {
   'use strict';
 
-  const STUDIO_EMAIL = 'hello@uxreflections.studio';
+  const CFG = window.UXR_CONFIG || {};
+  const STUDIO_EMAIL = CFG.email || 'hello@uxreflections.studio';
+  const ROOT = document.body.dataset.root || '';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || window.innerWidth < 768;
+
+  /* Lightweight conversion tracking hook (forwards to GA4 only when configured) */
+  function track(eventName, params = {}) {
+    window.dispatchEvent(new CustomEvent('uxr:track', { detail: { event: eventName, ...params } }));
+    if (typeof window.gtag === 'function') {
+      try { window.gtag('event', eventName, params); } catch {}
+    }
+  }
+  if (CFG.gaMeasurementId && !document.querySelector('script[data-uxr-ga]')) {
+    const ga = document.createElement('script');
+    ga.async = true;
+    ga.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(CFG.gaMeasurementId)}`;
+    ga.dataset.uxrGa = '1';
+    document.head.appendChild(ga);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', CFG.gaMeasurementId, { anonymize_ip: true });
+  }
+
+  /* Hydrate optional channels (WhatsApp & scheduling) only when configured */
+  $$('[data-channel-whatsapp]').forEach((el) => {
+    const num = String(CFG.whatsappNumber || '').replace(/[^\d]/g, '');
+    if (!num) { el.hidden = true; return; }
+    el.href = `https://wa.me/${num}?text=${encodeURIComponent('Hi UX Reflections — I would like to discuss a project.')}`;
+    el.hidden = false;
+  });
+  $$('[data-channel-schedule]').forEach((el) => {
+    const url = String(CFG.schedulingUrl || '').trim();
+    if (!url) { el.hidden = true; return; }
+    el.href = url;
+    el.hidden = false;
+  });
 
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -234,7 +270,8 @@
 
     const gl = heroCanvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'default' })
       || heroCanvas.getContext('experimental-webgl', { alpha: false, antialias: false });
-    const prog = gl ? createProgram(gl, HERO_FS) : null;
+    let prog = gl ? createProgram(gl, HERO_FS) : null;
+    let glLost = false;
     let uRes, uTime, uMouse, uDrag, uScroll;
     if (gl && prog) {
       gl.useProgram(prog);
@@ -243,6 +280,13 @@
       uMouse = gl.getUniformLocation(prog, 'uMouse');
       uDrag = gl.getUniformLocation(prog, 'uDrag');
       uScroll = gl.getUniformLocation(prog, 'uScroll');
+      heroCanvas.addEventListener('webglcontextlost', (e) => {
+        e.preventDefault();
+        glLost = true;
+        prog = null;
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        drawFallback2D(0);
+      });
     }
 
     function drawFallback2D(now) {
@@ -284,12 +328,13 @@
       w = Math.max(1, r.width);
       h = Math.max(1, r.height);
       updateMaxScroll();
-      // Balanced sub-Retina scale (1.0x CSS max, capped 1280px wide) for crisp rims + locked 60fps
-      const scale = prog ? Math.min(1.0, 1280 / w) : Math.min(window.devicePixelRatio || 1, 1.5);
-      dpr = Math.max(0.65, scale);
+      // Balanced sub-Retina scale (capped 1280px desktop, 720px mobile/low-power) for crisp rims + fast INP
+      const capWidth = lowPower ? 720 : 1280;
+      const scale = prog && !glLost ? Math.min(1.0, capWidth / w) : Math.min(window.devicePixelRatio || 1, 1.5);
+      dpr = Math.max(0.55, scale);
       heroCanvas.width = Math.max(1, Math.round(w * dpr));
       heroCanvas.height = Math.max(1, Math.round(h * dpr));
-      if (gl && prog) {
+      if (gl && prog && !glLost) {
         gl.viewport(0, 0, heroCanvas.width, heroCanvas.height);
         draw(reduce ? 0 : performance.now());
       } else {
@@ -307,7 +352,7 @@
       const targetScroll = clamp(window.scrollY / maxScroll, 0, 1);
       scrollNorm += (targetScroll - scrollNorm) * 0.075;
 
-      if (gl && prog) {
+      if (gl && prog && !glLost) {
         gl.useProgram(prog);
         gl.uniform2f(uRes, heroCanvas.width, heroCanvas.height);
         gl.uniform1f(uTime, reduce ? 0 : now * 0.001);
@@ -321,14 +366,18 @@
     }
 
     function loop(now) {
-      if (!vis || reduce) return;
+      if (!vis || reduce || glLost) return;
       draw(now);
       raf = requestAnimationFrame(loop);
     }
 
     resize();
     window.addEventListener('resize', resize, { passive: true });
-    if (!reduce) {
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(updateMaxScroll).observe(document.documentElement);
+    }
+    const animateCanvas = !reduce && !(lowPower && window.innerWidth < 768);
+    if (animateCanvas) {
       raf = requestAnimationFrame(loop);
       window.addEventListener('pointermove', (e) => {
         tx = e.clientX / Math.max(1, window.innerWidth);
@@ -340,20 +389,26 @@
           lastY = e.clientY;
         }
       }, { passive: true });
-      // Allow click-and-drag orbiting anywhere on empty background across the whole page
       document.addEventListener('pointerdown', (e) => {
-        if (e.target.closest('button, a, input, select, textarea, dialog, .drawer, .compare-stage, [data-case-open], .nav')) return;
+        if (e.target.closest('button, a, input, select, textarea, dialog, .drawer, .compare-stage, [data-case-open], .nav, label')) return;
         isDragging = true;
         lastX = e.clientX;
         lastY = e.clientY;
       });
       window.addEventListener('pointerup', () => { isDragging = false; });
-      // Keep running continuously across all scroll positions; pause only when tab is hidden
       document.addEventListener('visibilitychange', () => {
         vis = !document.hidden;
-        if (vis && !raf) raf = requestAnimationFrame(loop);
+        if (vis && !raf && !glLost) raf = requestAnimationFrame(loop);
         else if (!vis && raf) { cancelAnimationFrame(raf); raf = 0; }
       });
+    } else if (!reduce) {
+      // On narrow mobile screens, update canvas frame on scroll without continuous GPU drain
+      let sRaf = 0;
+      const queueFrame = () => {
+        if (sRaf || glLost) return;
+        sRaf = requestAnimationFrame(() => { sRaf = 0; draw(performance.now()); });
+      };
+      window.addEventListener('scroll', queueFrame, { passive: true });
     }
   }
 
@@ -561,7 +616,7 @@
   const capItems = $$('.cap-item');
   const capPreviews = $$('.cap-preview');
   const capLabel = $('#capStageLabel');
-  const capNames = ['Landing pages', 'Company sites', 'UX audits', 'Motion & code', 'Search ready'];
+  const capNames = ['Product design', 'Website experiences', 'UX audits', 'Design engineering', 'Search & launch'];
   function showCap(i) {
     capPreviews.forEach((p, n) => p.classList.toggle('is-on', n === i));
     if (capLabel) capLabel.textContent = capNames[i] || '';
@@ -694,6 +749,7 @@
     vayana: {
       meta: 'Financial services · Product UX · Selected professional experience',
       title: 'Vayana — Loan origination',
+      href: `${ROOT}work/vayana-loan-origination.html`,
       summaryLine: 'Illustrative summary of flow simplification across business lending.',
       problemShort: 'Upfront document overload and unclear progress state.',
       leverShort: 'Progressive staging with inline validation feedback.',
@@ -713,6 +769,7 @@
     fleetverse: {
       meta: 'Mobility · Product design · Selected professional experience',
       title: 'Tata Motors — Fleetverse',
+      href: `${ROOT}work/tata-motors-fleetverse.html`,
       summaryLine: 'Illustrative summary of operational hierarchy for commercial fleets.',
       problemShort: 'High-density telemetry burying urgent fleet exceptions.',
       leverShort: 'Exception-first overview with consistent asset rows.',
@@ -732,6 +789,7 @@
     rediff: {
       meta: 'Content · UX review · Selected professional experience',
       title: 'Rediff — Experience review',
+      href: `${ROOT}work/rediff-experience-review.html`,
       summaryLine: 'Illustrative summary of editorial discovery and hierarchy review.',
       problemShort: 'Competing links diluting navigation and story priority.',
       leverShort: 'Disciplined scale steps and grouped category taxonomy.',
@@ -754,12 +812,14 @@
   const drawer = $('#case-drawer');
   const dBody = $('#case-drawer-body');
   const dMeta = $('#case-drawer-meta');
+  const dFullLink = $('#case-drawer-full');
   let lastEl = null;
 
   function closeDrawer() {
     backdrop?.classList.remove('is-open');
     drawer?.classList.remove('is-open');
     drawer?.setAttribute('aria-hidden', 'true');
+    if (drawer) drawer.inert = true;
     document.body.classList.remove('is-locked');
     lastEl?.focus();
   }
@@ -767,10 +827,12 @@
     const s = CASE_STUDIES[key];
     if (!s || !drawer || !dBody) return;
     lastEl = el || document.activeElement;
+    track('case_open', { case_id: key });
     if (dMeta) dMeta.textContent = s.meta;
+    if (dFullLink) dFullLink.href = s.href;
     const render = (tab) => {
       dBody.innerHTML = `
-        <h3 class="drawer-title">${s.title}</h3>
+        <h3 class="drawer-title" id="case-drawer-title">${s.title}</h3>
         <div class="drawer-tabs" role="tablist">
           <button class="drawer-tab" type="button" role="tab" data-tab="overview" aria-selected="${tab === 'overview'}">Project context</button>
           <button class="drawer-tab" type="button" role="tab" data-tab="flow" aria-selected="${tab === 'flow'}">Annotated UX flow</button>
@@ -783,73 +845,248 @@
     };
     render('overview');
     cursor?.classList.remove('is-label');
+    drawer.inert = false;
     backdrop?.classList.add('is-open');
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
     document.body.classList.add('is-locked');
     $('.drawer-close', drawer)?.focus();
   }
+  if (drawer) drawer.inert = true;
   $$('[data-case-open]').forEach((el) => {
-    el.addEventListener('click', () => openDrawer(el.dataset.caseOpen, el));
-    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.caseOpen, el); } });
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('a[href]')) return;
+      openDrawer(el.dataset.caseOpen, el);
+    });
+    el.addEventListener('keydown', (e) => {
+      if (e.target.closest('a[href]')) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.caseOpen, el); }
+    });
   });
   $$('[data-drawer-close]').forEach((b) => b.addEventListener('click', closeDrawer));
   backdrop?.addEventListener('click', closeDrawer);
 
   /* ------------------------------------------------------------------------
-     12. Mobile Menu & Contact Dialog
+     12. Mobile Menu, Contact Dialog & Qualified Enquiry Forms
      ------------------------------------------------------------------------ */
   const mm = $('#mobileMenu');
-  $('#menuBtn')?.addEventListener('click', () => { mm?.classList.add('is-open'); mm?.setAttribute('aria-hidden', 'false'); document.body.classList.add('is-locked'); });
-  $('#menuClose')?.addEventListener('click', () => { mm?.classList.remove('is-open'); mm?.setAttribute('aria-hidden', 'true'); document.body.classList.remove('is-locked'); });
-  $$('.mm-links a, .mm-foot [data-open-contact]').forEach((el) => el.addEventListener('click', () => { mm?.classList.remove('is-open'); document.body.classList.remove('is-locked'); }));
+  const menuBtn = $('#menuBtn');
+  function openMenu() {
+    if (!mm) return;
+    mm.inert = false;
+    mm.classList.add('is-open');
+    mm.setAttribute('aria-hidden', 'false');
+    menuBtn?.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('is-locked');
+    $('#menuClose')?.focus();
+  }
+  function closeMenu(returnFocus = false) {
+    if (!mm) return;
+    mm.classList.remove('is-open');
+    mm.setAttribute('aria-hidden', 'true');
+    mm.inert = true;
+    menuBtn?.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('is-locked');
+    if (returnFocus) menuBtn?.focus();
+  }
+  if (mm) mm.inert = true;
+  menuBtn?.addEventListener('click', openMenu);
+  $('#menuClose')?.addEventListener('click', () => closeMenu(true));
+  $$('#mobileMenu .mm-links a, #mobileMenu [data-open-contact]').forEach((el) => el.addEventListener('click', () => closeMenu(false)));
 
   const dialog = $('#contactDialog');
-  const form = $('#contactForm');
   const planSelect = $('#cf-plan');
   $$('[data-open-contact]').forEach((el) => el.addEventListener('click', (e) => {
+    if (!dialog) return;
     e.preventDefault();
+    closeMenu(false);
     closeDrawer();
     const p = el.getAttribute('data-plan') || '';
     if (p && planSelect) {
       const opt = Array.from(planSelect.options).find((o) => o.value.toLowerCase().includes(p.toLowerCase()));
       if (opt) planSelect.value = opt.value;
     }
-    dialog?.showModal ? dialog.showModal() : dialog?.setAttribute('open', '');
+    track('cta_click', { label: el.textContent.trim().slice(0, 40), scope: p || 'general' });
+    dialog.showModal ? dialog.showModal() : dialog.setAttribute('open', '');
     document.body.classList.add('is-locked');
   }));
   $('#contactClose')?.addEventListener('click', () => { dialog?.close?.(); document.body.classList.remove('is-locked'); });
   dialog?.addEventListener('click', (e) => { if (e.target === dialog) { dialog.close(); document.body.classList.remove('is-locked'); } });
   dialog?.addEventListener('close', () => document.body.classList.remove('is-locked'));
 
-  function buildBrief() {
-    const fd = new FormData(form);
-    const plan = String(fd.get('plan') || 'Not sure yet');
+  // Populate budget options matched to detected region currency
+  const BUDGET_OPTIONS = {
+    INR: ['₹10,000–25,000', '₹25,000–60,000', '₹60,000–1,50,000', '₹1,50,000+', 'Still exploring'],
+    EUR: ['€250–500', '€900–2,000', '€2,000–5,000', '€5,000+', 'Still exploring'],
+    USD: ['$250–500', '$1,000–2,500', '$2,500–6,000', '$6,000+', 'Still exploring']
+  };
+  $$('[data-budget-select]').forEach((sel) => {
+    const opts = BUDGET_OPTIONS[activeCurrency] || BUDGET_OPTIONS.USD;
+    sel.innerHTML = `<option value="">Select indicative range</option>${opts.map((v) => `<option value="${v}">${v}</option>`).join('')}`;
+  });
+
+  function buildBriefFrom(formEl) {
+    const fd = new FormData(formEl);
+    const plan = String(fd.get('plan') || 'General enquiry');
     const name = String(fd.get('name') || '').trim();
+    const email = String(fd.get('email') || '').trim();
     const company = String(fd.get('company') || '').trim();
+    const budget = String(fd.get('budget') || '').trim();
+    const timeline = String(fd.get('timeline') || '').trim();
     const message = String(fd.get('message') || '').trim();
     return {
+      payload: { name, email, company, plan, budget, timeline, currency: activeCurrency, message, page: window.location.href },
       subject: `Project enquiry — ${plan}`,
-      body: ['Hi UX Reflections,', '', `Scope: ${plan}`, `Currency: ${activeCurrency}`, name ? `Name: ${name}` : null, company ? `Site: ${company}` : null, '', message || 'Happy to discuss on a short call.'].filter((x) => x !== null).join('\n')
+      body: [
+        'Hi UX Reflections,',
+        '',
+        `Service / scope: ${plan}`,
+        `Region currency: ${activeCurrency}`,
+        name ? `Name: ${name}` : null,
+        email ? `Reply email: ${email}` : null,
+        company ? `Company / URL: ${company}` : null,
+        budget ? `Budget range: ${budget}` : null,
+        timeline ? `Target timeline: ${timeline}` : null,
+        '',
+        message || 'Happy to discuss goals on a short discovery call.'
+      ].filter((x) => x !== null).join('\n')
     };
   }
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const { subject, body } = buildBrief();
-    window.location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    showToast('Opening email draft');
+
+  function validateField(input) {
+    const wrap = input.closest('.field');
+    if (!wrap) return true;
+    const val = String(input.value || '').trim();
+    let ok = true;
+    if (input.required && !val) ok = false;
+    if (ok && input.type === 'email' && val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) ok = false;
+    wrap.classList.toggle('is-invalid', !ok);
+    input.setAttribute('aria-invalid', String(!ok));
+    return ok;
+  }
+
+  $$('form[data-enquiry-form], #contactForm').forEach((formEl) => {
+    const statusEl = $('[data-form-status]', formEl);
+    const copyBtn = $('[data-copy-brief]', formEl) || $('#copyBriefBtn');
+    const submitBtn = $('button[type="submit"]', formEl);
+    const originalBtnLabel = submitBtn ? submitBtn.textContent : '';
+
+    const showStatus = (text) => {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.classList.add('is-visible');
+    };
+
+    $$('input[required], input[type="email"], textarea[required]', formEl).forEach((inp) => {
+      inp.addEventListener('blur', () => validateField(inp));
+      inp.addEventListener('input', () => { if (inp.closest('.field')?.classList.contains('is-invalid')) validateField(inp); });
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      const { subject, body } = buildBriefFrom(formEl);
+      try {
+        await navigator.clipboard.writeText(`To: ${STUDIO_EMAIL}\nSubject: ${subject}\n\n${body}`);
+        showToast('Brief copied');
+        showStatus('Enquiry brief copied. Paste it into your email client and send to ' + STUDIO_EMAIL + '.');
+        track('brief_copied', { scope: subject });
+      } catch {
+        showToast(STUDIO_EMAIL);
+      }
+    });
+
+    formEl.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      // Honeypot check
+      const hp = $('input[name="website"]', formEl);
+      if (hp && hp.value.trim()) {
+        showStatus('Thank you — your note has been received.');
+        return;
+      }
+
+      const requiredInputs = $$('input[required], input[type="email"], textarea[required]', formEl);
+      const valid = requiredInputs.every((inp) => validateField(inp));
+      if (!valid) {
+        const firstInvalid = requiredInputs.find((inp) => inp.getAttribute('aria-invalid') === 'true');
+        firstInvalid?.focus();
+        showStatus('Please check the highlighted fields before sending your brief.');
+        return;
+      }
+
+      const { payload, subject, body } = buildBriefFrom(formEl);
+      const endpoint = String(CFG.formEndpoint || formEl.dataset.endpoint || '').trim();
+
+      if (endpoint) {
+        try {
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ ...payload, _subject: subject, website: '' })
+          });
+          if (!res.ok) throw new Error('Request failed');
+          formEl.reset();
+          showStatus('Brief sent. Thank you — UX Reflections will reply directly within 1–2 working days.');
+          showToast('Enquiry sent');
+          track('enquiry_submit', { method: 'api', scope: payload.plan });
+        } catch {
+          showStatus(`Online submission could not reach the server. Use "Open email draft" or copy the brief to send directly to ${STUDIO_EMAIL}.`);
+          window.location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          track('enquiry_fallback_mailto', { scope: payload.plan });
+        } finally {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalBtnLabel; }
+        }
+      } else {
+        window.location.href = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showStatus(`Opening your email client with a pre-filled brief for ${STUDIO_EMAIL}. Prefer not to use mailto? Click "Copy brief" to paste anywhere.`);
+        showToast('Opening email draft');
+        track('enquiry_submit', { method: 'mailto', scope: payload.plan });
+      }
+    });
   });
-  $('#copyBriefBtn')?.addEventListener('click', async () => {
-    const { subject, body } = buildBrief();
-    try { await navigator.clipboard.writeText(`To: ${STUDIO_EMAIL}\nSubject: ${subject}\n\n${body}`); showToast('Brief copied'); } catch { showToast(STUDIO_EMAIL); }
-  });
+
   $$('[data-copy-email]').forEach((b) => b.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(STUDIO_EMAIL); showToast('Email copied'); } catch { showToast(STUDIO_EMAIL); }
+    try { await navigator.clipboard.writeText(STUDIO_EMAIL); showToast('Email copied'); track('email_copied'); } catch { showToast(STUDIO_EMAIL); }
   }));
+
+  /* ------------------------------------------------------------------------
+     13. Interactive UX Audit Checklist (on /insights/ux-audit-checklist.html)
+     ------------------------------------------------------------------------ */
+  const checklistRoot = $('[data-ux-checklist]');
+  if (checklistRoot) {
+    const STORAGE_KEY = 'uxr_audit_checklist_v1';
+    const boxes = $$('input[type="checkbox"]', checklistRoot);
+    const countEl = $('[data-checklist-count]', checklistRoot);
+    const resetBtn = $('[data-checklist-reset]', checklistRoot);
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch {}
+
+    const syncChecklist = () => {
+      let done = 0;
+      const state = {};
+      boxes.forEach((box) => {
+        const checked = Boolean(box.checked);
+        state[box.id] = checked;
+        if (checked) done += 1;
+        box.closest('.checklist-item')?.classList.toggle('is-checked', checked);
+      });
+      if (countEl) countEl.textContent = `${done} of ${boxes.length} checked`;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    };
+
+    boxes.forEach((box) => {
+      if (saved[box.id]) box.checked = true;
+      box.addEventListener('change', syncChecklist);
+    });
+    resetBtn?.addEventListener('click', () => {
+      boxes.forEach((box) => { box.checked = false; });
+      syncChecklist();
+    });
+    syncChecklist();
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      mm?.classList.remove('is-open');
+      if (mm?.classList.contains('is-open')) closeMenu(true);
       if (drawer?.classList.contains('is-open')) closeDrawer();
     }
   });

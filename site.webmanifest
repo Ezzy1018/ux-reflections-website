@@ -1,0 +1,26 @@
+{
+  "name": "UX Reflections® — Digital Experience Studio",
+  "short_name": "UX Reflections",
+  "description": "Independent digital experience studio shaping thoughtful products, intuitive interfaces, and distinctive digital experiences.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020203",
+  "theme_color": "#020203",
+  "icons": [
+    {
+      "src": "/assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/social-avatar.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

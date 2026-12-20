@@ -21,7 +21,7 @@ Convert qualified founders and growing businesses into project enquiries (`hello
 
 ## Positioning
 
-Small scope, senior judgment, direct collaboration. Clients work directly with the person shaping the information architecture, interface, and responsive build across three sharply defined engagements (landing pages, 5–7 page company websites, UX audits) — no account layers, no bloated agency retainers.
+UX Reflections is an independent digital experience studio shaping thoughtful products, intuitive interfaces, and distinctive digital experiences for ambitious businesses. Senior-led direct collaboration across four commercial categories (Product design, Website experiences, UX audits, Design engineering) — no account layers, no junior handoffs, no bloated agency retainers.
 
 ## Operating Context
 

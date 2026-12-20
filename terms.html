@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020203">
+  <meta name="color-scheme" content="dark">
+  <title>Terms of Service | UX Reflections®</title>
+  <meta name="description" content="Terms of service, indicative pricing terms, intellectual property, and portfolio attribution notice for UX Reflections.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://ankit-digital-experience-studio.vercel.app/terms.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-root="">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-stage" aria-hidden="true"><canvas id="heroCanvas"></canvas><div class="hero-vignette"></div></div>
+  <header class="nav-shell">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>UX Reflections<sup>®</sup></span></a>
+      <div class="nav-links">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#capabilities">Services</a>
+        <a href="studio.html">Studio</a>
+        <a href="insights/index.html">Insights</a>
+        <a href="index.html#pricing">Scope</a>
+      </div>
+      <div class="nav-right">
+        <span class="nav-clock">IST <b data-clock="Asia/Kolkata">--:--</b></span>
+        <a class="btn btn-lime btn-nav" href="contact.html">Start a project</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="sub-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Terms of service</span></nav>
+        <h1 class="sub-title">Terms of<br><em>service.</em></h1>
+        <p class="mono-note" style="margin-top:18px;">Last updated: 20 December 2026</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="shell legal-body">
+        <h2>1. Indicative pricing &amp; proposals</h2>
+        <p>All project ranges and turnaround estimates published on this website are indicative only. Final scope, deliverables, payment schedule, and commercial terms are confirmed exclusively in a written proposal or Statement of Work approved before work begins.</p>
+        <h2>2. Portfolio attribution</h2>
+        <p>Selected experience pages (including Vayana, Tata Motors Fleetverse, and Rediff) feature illustrative structural artifacts reflecting prior professional experience. They are not represented as UX Reflections client engagements or confidential product screenshots. Trademarks belong to their respective owners.</p>
+        <h2>3. Intellectual property</h2>
+        <p>Original site copy, code, graphics, and brand assets on this website remain the property of UX Reflections. For client engagements, ownership and transfer of final deliverables are governed by the signed project agreement upon full settlement of agreed fees.</p>
+        <h2>4. No warranties on website materials</h2>
+        <p>Articles, checklists, and UX notes are provided for general educational purposes without guarantee of specific business or search-ranking outcomes.</p>
+        <h2>5. Contact</h2>
+        <p>Questions about these terms can be directed to <a class="quiet-link" href="mailto:hello@uxreflections.studio">hello@uxreflections.studio</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-top">
+        <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>UX Reflections<sup>®</sup></span></a>
+        <div class="footer-links">
+          <a href="index.html#work">Work</a><a href="studio.html">Studio</a><a href="insights/index.html">Insights</a><a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">UX Reflections</div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> UX Reflections®.</span>
+        <div class="footer-meta-links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+      </div>
+    </div>
+  </footer>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mm-top"><span class="brand"><span class="brand-dot" aria-hidden="true"></span><span>UX Reflections®</span></span><button class="mm-close" id="menuClose" type="button" aria-label="Close menu"><span></span><span></span></button></div>
+    <nav class="mm-links" aria-label="Mobile navigation"><a href="index.html#work">Work</a><a href="studio.html">Studio</a><a href="insights/index.html">Insights</a><a href="contact.html">Contact</a></nav>
+    <a class="btn btn-lime" href="contact.html">Start a conversation</a>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

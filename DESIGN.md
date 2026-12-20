@@ -11,7 +11,7 @@ Generated from the built implementation (`index.html`, `styles.css`, `app.js`). 
 | `--surface` / `--surface-2` | `#0a0a0d` / `#111115` | Smoked graphite frosted glass surfaces |
 | `--ivory` | `#f6f6f7` | Crisp alabaster primary ink |
 | `--ivory-soft` | `rgba(240, 240, 244, 0.72)` | Secondary body copy (WCAG AAA) |
-| `--ivory-faint` | `rgba(226, 226, 232, 0.54)` | Uppercase mono labels & timestamps (WCAG AA) |
+| `--ivory-faint` | `rgba(226, 226, 232, 0.62)` | Uppercase mono labels & timestamps (WCAG AA over smoked glass) |
 | `--lime` | `#f4f4f6` | Alabaster signal accent & primary pill buttons |
 | `--glass-inset` | `inset 0 1px 0 rgba(255,255,255,0.11), inset 0 -1px 0 rgba(255,255,255,0.03)` | Tactile glass edge highlight |
 | `--line` / `--line-soft` / `--line-strong` | `rgba(255,255,255, 0.09 / 0.055 / 0.22)` | Architectural translucent strokes |

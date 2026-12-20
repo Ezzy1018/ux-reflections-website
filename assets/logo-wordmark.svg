@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" fill="none" role="img" aria-label="UX Reflections">
+  <circle cx="24" cy="32" r="7" fill="#f6f6f7"/>
+  <ellipse cx="24" cy="32" rx="16" ry="9" transform="rotate(-18 24 32)" stroke="#f6f6f7" stroke-opacity="0.34" stroke-width="1.4"/>
+  <text x="54" y="40" fill="#f6f6f7" font-family="Archivo, Inter, Helvetica Neue, Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="-0.03em">UX REFLECTIONS</text>
+  <text x="275" y="27" fill="#f6f6f7" fill-opacity="0.62" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500">®</text>
+</svg>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#020203">
+  <meta name="color-scheme" content="dark">
+  <title>Start a Project — Contact | UX Reflections®</title>
+  <meta name="description" content="Start a conversation with UX Reflections about product design, website experiences, UX audits, or design engineering. Direct reply within 1–2 working days.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://ankit-digital-experience-studio.vercel.app/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UX Reflections">
+  <meta property="og:title" content="Start a Project | UX Reflections®">
+  <meta property="og:description" content="Share your project scope, timeline, and goals. Direct senior reply within 1–2 working days.">
+  <meta property="og:url" content="https://ankit-digital-experience-studio.vercel.app/contact.html">
+  <meta property="og:image" content="https://ankit-digital-experience-studio.vercel.app/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Start a Project | UX Reflections®">
+  <meta name="twitter:description" content="Send a qualified brief or email hello@uxreflections.studio directly.">
+  <meta name="twitter:image" content="https://ankit-digital-experience-studio.vercel.app/assets/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-root="">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-stage" aria-hidden="true"><canvas id="heroCanvas"></canvas><div class="hero-vignette"></div></div>
+  <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span id="studioCursorLabel">VIEW</span></div>
+  <header class="nav-shell">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>UX Reflections<sup>®</sup></span></a>
+      <div class="nav-links">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#capabilities">Services</a>
+        <a href="studio.html">Studio</a>
+        <a href="insights/index.html">Insights</a>
+        <a href="index.html#pricing">Scope</a>
+      </div>
+      <div class="nav-right">
+        <span class="nav-clock">IST <b data-clock="Asia/Kolkata">--:--</b></span>
+        <a class="btn btn-lime btn-nav" href="contact.html" aria-current="page">Start a project</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="sub-hero">
+      <div class="shell">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span>
+          <span aria-current="page">Contact</span>
+        </nav>
+        <h1 class="sub-title">Start a<br><em>conversation.</em></h1>
+        <p class="sub-lead">Tell us what you are launching, redesigning, or trying to clarify. Expect a thoughtful, direct reply within 1–2 working days.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell enquiry-grid">
+        <div class="glass-panel" style="display:grid;gap:24px;">
+          <div>
+            <span class="mono-note">Direct studio contact</span>
+            <p style="margin-top:10px;"><a class="quiet-link" href="mailto:hello@uxreflections.studio">hello@uxreflections.studio</a></p>
+            <div class="channel-row">
+              <a data-channel-schedule href="#" target="_blank" rel="noopener noreferrer" hidden>Book discovery call</a>
+              <a data-channel-whatsapp href="#" target="_blank" rel="noopener noreferrer" hidden>Message on WhatsApp</a>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:20px;">
+            <span class="mono-note">What happens next</span>
+            <ul class="spec-list" style="margin-top:12px;">
+              <li>We review your goals, URL, and timeline before replying.</li>
+              <li>If there is a strong fit, we schedule a brief discovery call or continue async.</li>
+              <li>You receive a clear written proposal covering scope, timeline, and investment.</li>
+            </ul>
+          </div>
+          <div style="border-top:1px solid var(--line);padding-top:20px;">
+            <span class="mono-note">Detected region</span>
+            <p id="regionLabel" style="font-size:14px;color:var(--ivory-soft);margin-top:6px;">International · USD ($)</p>
+          </div>
+        </div>
+
+        <form class="glass-panel enquiry-form" id="pageEnquiryForm" data-enquiry-form novalidate>
+          <div class="hp-field" aria-hidden="true"><label for="pe-website">Website</label><input id="pe-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="field-row">
+            <div class="field"><label for="pe-name">Your name *</label><input id="pe-name" name="name" type="text" autocomplete="name" required placeholder="Jane Doe"><span class="field-error">Please enter your name.</span></div>
+            <div class="field"><label for="pe-email">Work email *</label><input id="pe-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"><span class="field-error">Please enter a valid email address.</span></div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="pe-plan">Service / project type</label>
+              <select id="pe-plan" name="plan">
+                <option value="Product design">Product design</option>
+                <option value="Landing page">Landing page / one-pager</option>
+                <option value="Company website">Company website (5–7 pages)</option>
+                <option value="UX audit">UX audit</option>
+                <option value="Design engineering">Design engineering</option>
+                <option value="Custom scope">Something custom</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pe-budget">Indicative budget</label>
+              <select id="pe-budget" name="budget" data-budget-select>
+                <option value="">Select indicative range</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="pe-company">Company or URL</label><input id="pe-company" name="company" type="text" autocomplete="organization" placeholder="https://example.com"></div>
+            <div class="field">
+              <label for="pe-timeline">Target timeline</label>
+              <select id="pe-timeline" name="timeline">
+                <option value="ASAP (1–2 weeks)">ASAP (1–2 weeks)</option>
+                <option value="This month">This month</option>
+                <option value="Next 1–2 months">Next 1–2 months</option>
+                <option value="Flexible">Flexible / exploring</option>
+              </select>
+            </div>
+          </div>
+          <div class="field"><label for="pe-message">Project context *</label><textarea id="pe-message" name="message" required placeholder="Share what you are building, what feels stuck, or the outcome that matters most." style="min-height:132px;"></textarea><span class="field-error">Please share a brief sentence about your project.</span></div>
+          <div class="form-status" data-form-status role="status" aria-live="polite"></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-lime" type="submit" style="flex:1;min-width:190px;">Send enquiry brief</button>
+            <button class="btn btn-outline" type="button" data-copy-brief>Copy brief</button>
+          </div>
+          <p class="form-privacy">We only use your details to respond to this enquiry. Read our <a href="privacy.html">privacy policy</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-top">
+        <a class="brand" href="index.html"><span class="brand-dot" aria-hidden="true"></span><span>UX Reflections<sup>®</sup></span></a>
+        <div class="footer-links">
+          <a href="index.html#work">Work</a>
+          <a href="services/product-design.html">Product design</a>
+          <a href="services/website-experiences.html">Websites</a>
+          <a href="services/ux-audits.html">UX audits</a>
+          <a href="services/design-engineering.html">Engineering</a>
+          <a href="studio.html">Studio</a>
+          <a href="insights/index.html">Insights</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">UX Reflections</div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> UX Reflections®. Independent digital experience studio.</span>
+        <div class="footer-meta-links">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="mailto:hello@uxreflections.studio">hello@uxreflections.studio</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mm-top"><span class="brand"><span class="brand-dot" aria-hidden="true"></span><span>UX Reflections®</span></span><button class="mm-close" id="menuClose" type="button" aria-label="Close menu"><span></span><span></span></button></div>
+    <nav class="mm-links" aria-label="Mobile navigation"><a href="index.html#work">Work</a><a href="index.html#capabilities">Services</a><a href="studio.html">Studio</a><a href="insights/index.html">Insights</a><a href="contact.html">Contact</a></nav>
+    <a class="btn btn-lime" href="contact.html">Start a conversation</a>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+  <script>
+    (function () {
+      var scope = new URLSearchParams(window.location.search).get('scope');
+      var sel = document.getElementById('pe-plan');
+      if (scope && sel) {
+        var opt = Array.from(sel.options).find(function (o) {
+          return o.value.toLowerCase().indexOf(scope.toLowerCase()) !== -1;
+        });
+        if (opt) sel.value = opt.value;
+      }
+    })();
+  </script>
+</body>
+</html>
