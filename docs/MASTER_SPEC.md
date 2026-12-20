@@ -20,7 +20,7 @@ Single source of truth for the brand, experience, engineering, SEO, conversion, 
 | --- | --- | --- |
 | Brand positioning | Hero & studio copy referenced "One pair of senior hands" and "The person who listens on day one pushes the final pixel" (individual freelancer tone). | Reframed to an independent digital experience studio: senior-led direct collaboration, zero account layers, no junior handoffs. |
 | Information architecture | Single-page site only; no dedicated case-study, service, studio, insights, contact, legal, or 404 pages. | Added clean multi-page static architecture while preserving the full homepage experience and quick-inspect drawer. |
-| Services & commercial | Pricing covered 3 scopes; roadmap defines 4 commercial categories (Product design, Website experiences, UX audits, Design engineering). | Added 4 dedicated service landing pages and updated homepage scope & capabilities architecture cleanly. |
+| Services & commercial | Keep commercial scope tight and sharply defined around core offerings. | Focused on **Website experiences** (landing pages & 5–7 page company websites) and **UX audits** with dedicated landing pages and transparent regional pricing. |
 | Lead capture | Contact dialog was `mailto:`-only with no validation, backend endpoint, budget/timeline capture, spam trap, or confirmation state. | Upgraded contact dialog + added `/contact.html`, validation, honeypot, configurable endpoint (`config.js`), optional WhatsApp/scheduling hooks, and optional Vercel serverless API (`api/enquiry.js`). |
 | Accessibility | `prefers-reduced-motion` cleared `translate` instead of `transform` (leaving `.reveal` shifted 22px); Escape key left `body.is-locked` on mobile menu; mobile menu button lacked `aria-expanded`/`aria-controls`; drawer lacked `aria-labelledby`; `.mm-foot` selector missed mobile CTA; `--ivory-faint` contrast slightly tight on `#111115`. | Fixed all six defects and added `inert` handling, breadcrumb semantics, `aria-current="page"`, and improved keyboard focus rings. |
 | Performance / WebGL | WebGL ran at full continuous loop even on small/low-core devices; lacked `webglcontextlost` fallback; `maxScroll` only refreshed on window resize. | Added mobile/low-core scaling & static frosted option, `webglcontextlost` 2D fallback, `ResizeObserver` for `maxScroll`, and clean caching headers in `vercel.json`. |
@@ -55,10 +55,8 @@ Single source of truth for the brand, experience, engineering, SEO, conversion, 
 /work/vayana-loan-origination.html       Case study — B2B lending UX & flow simplification (illustrative artifact)
 /work/tata-motors-fleetverse.html        Case study — Enterprise fleet operations hierarchy (illustrative artifact)
 /work/rediff-experience-review.html      Case study — Content discovery UX audit (illustrative artifact)
-/services/product-design.html            Service — Product design for startups & product teams
-/services/website-experiences.html       Service — Website experiences for founders & businesses
+/services/website-experiences.html       Service — Website experiences (landing pages & 5–7 page sites)
 /services/ux-audits.html                 Service — UX audits for existing products & sites
-/services/design-engineering.html        Service — Design engineering for digital product teams
 /studio.html                             Studio ethos, approach, collaboration model, honesty policy
 /insights/index.html                     Resources & insights hub
 /insights/simplifying-multi-step-b2b-forms.html   Original UX breakdown article
@@ -93,10 +91,8 @@ Style and typography are **locked** to the incumbent design system:
 
 | Intent | Target term | Mapped page |
 | --- | --- | --- |
-| Service | Product design studio | `/services/product-design.html` |
 | Service | Website design studio | `/services/website-experiences.html` |
 | Service | UX audit services | `/services/ux-audits.html` |
-| Service | Design engineering studio | `/services/design-engineering.html` |
 | Brand + Local | UX design agency India / UI UX design studio India | `/`, `/studio.html` |
 | Industry | Fintech UX design / B2B lending UX | `/work/vayana-loan-origination.html` |
 | Industry | Enterprise product design / fleet UX | `/work/tata-motors-fleetverse.html` |
@@ -128,7 +124,7 @@ These require external accounts and founder execution outside the codebase:
 - Brand assets, SVG logo variations, favicon, manifest, social avatar, and 1200×630 OG image
 - Refined hero value proposition, navigation, mobile menu, responsive spacing, and accessibility fixes
 - 3 full dedicated case-study pages (`Vayana`, `Fleetverse`, `Rediff`) with honest attribution & personal vs. team context
-- 4 dedicated commercial service landing pages (`Product design`, `Website experiences`, `UX audits`, `Design engineering`)
+- 2 focused commercial service landing pages (`Website experiences` covering landing pages & 5–7 page company websites, plus `UX audits`)
 - Dedicated `/studio.html`, `/contact.html`, `/insights/` hub + 2 original resources, `/privacy.html`, `/terms.html`, and `/404.html`
 - Qualified enquiry form with validation, honeypot, confirmation/error states, region-aware budget ranges, `config.js`, and ready-to-enable `api/enquiry.js` Vercel function
 - WebGL mobile optimization, `webglcontextlost` fallback, `ResizeObserver`, `reduced-motion` fix, `vercel.json` headers & clean URLs

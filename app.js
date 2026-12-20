@@ -616,7 +616,7 @@
   const capItems = $$('.cap-item');
   const capPreviews = $$('.cap-preview');
   const capLabel = $('#capStageLabel');
-  const capNames = ['Product design', 'Website experiences', 'UX audits', 'Design engineering', 'Search & launch'];
+  const capNames = ['Landing pages', 'Company sites', 'UX audits', 'Motion & code', 'Search ready'];
   function showCap(i) {
     capPreviews.forEach((p, n) => p.classList.toggle('is-on', n === i));
     if (capLabel) capLabel.textContent = capNames[i] || '';
