@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ankit-digital-experience-studio.vercel.app/sitemap.xml

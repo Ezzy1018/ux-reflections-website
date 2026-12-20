@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>UX Reflections® — Independent Product UX &amp; Web Design Studio</title>
+  <meta name="description" content="UX Reflections is an independent design studio in India shaping websites, landing pages, and practical UX audits with quiet conviction. Working with founders worldwide.">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="author" content="UX Reflections">
+  <link rel="canonical" href="https://ankit-digital-experience-studio.vercel.app/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UX Reflections">
+  <meta property="og:title" content="UX Reflections® — Digital work with quiet conviction">
+  <meta property="og:description" content="Independent UX &amp; website design studio for landing pages, 5–7 page company websites, and practical UX audits.">
+  <meta property="og:url" content="https://ankit-digital-experience-studio.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="UX Reflections® — Independent UX &amp; Web Design Studio">
+  <meta name="twitter:description" content="Websites, landing pages, and UX audits crafted directly in India, working worldwide.">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23020203'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23f4f4f6'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ankit-digital-experience-studio.vercel.app/#website",
+        "url": "https://ankit-digital-experience-studio.vercel.app/",
+        "name": "UX Reflections",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://ankit-digital-experience-studio.vercel.app/#studio",
+        "name": "UX Reflections",
+        "url": "https://ankit-digital-experience-studio.vercel.app/",
+        "email": "mailto:hello@uxreflections.studio",
+        "description": "Independent UX and website design studio helping startups and growing businesses with landing pages, company websites, and practical UX audits.",
+        "areaServed": "Worldwide",
+        "priceRange": "₹10,000–₹35,000 / €229–€1,299 / $249–$1,499",
+        "serviceType": ["Landing page design and development", "Company website design and development", "UX audit and usability review"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ankit-digital-experience-studio.vercel.app/#faq",
+        "mainEntity": [
+          { "@type": "Question", "name": "Who do you work with?", "acceptedAnswer": { "@type": "Answer", "text": "Startups, founders, and growing businesses looking for a thoughtful website or a clearer user experience. We work with clients in India and internationally." } },
+          { "@type": "Question", "name": "Can you both design and build the website?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Landing pages and company websites include interface design, responsive development, on-page SEO foundations, structured data, and deployment support." } },
+          { "@type": "Question", "name": "What happens before we start a project?", "acceptedAnswer": { "@type": "Answer", "text": "We have a short conversation about your goals, audience, scope, and timeline, then send a clear written proposal with fixed pricing before work begins." } },
+          { "@type": "Question", "name": "Can you help after launch?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We can discuss follow-up improvements, additional pages, or ongoing UX support based on what your project needs." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!--
+DIRECTION CONTRACT
+THESIS: UX Reflections delivers a restrained luxury monochrome obsidian interface — smoked glass surfaces with soft internal ash-gray diffusion and fine strokes, zero colored gradients, interactive 3D WebGL frosted glass ovals, and monumental Swiss neo-grotesque typography.
+OWN-WORLD: #020203 deep obsidian canvas, smoked charcoal glass (#09090c), crisp alabaster (#f5f5f7) and graphite-silver accents, ultra-fine translucent strokes with internal neutral diffusion.
+STORY: Visitors feel genuine senior taste in the first second, read a manifesto that lights up as they scroll, explore full-bleed atmospheric case-study plates, test the darkroom clarity splitter, inspect capabilities and transparent region-based scope pricing, and start a conversation directly.
+FIRST VIEWPORT: Floating frosted glass pill nav with live IST time above a full-bleed interactive 3D WebGL monochrome frosted-glass oval canvas housing monumental ALL-CAPS Archivo Swiss neo-grotesque display typography, Inter editorial copy, IBM Plex Mono index labels, and crisp alabaster primary action.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md
+-->
+
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="bg-stage" aria-hidden="true">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-vignette"></div>
+  </div>
+  <div class="studio-cursor" id="studioCursor" aria-hidden="true"><span id="studioCursorLabel">VIEW</span></div>
+
+  <!-- Floating Glass Pill Navigation -->
+  <header class="nav-shell">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="UX Reflections home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>UX Reflections<sup>®</sup></span>
+      </a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#clarity">Clarity lab</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#studio">Studio</a>
+        <a href="#pricing">Scope</a>
+      </div>
+      <div class="nav-right">
+        <span class="nav-clock">IST <b data-clock="Asia/Kolkata">--:--</b></span>
+        <button class="btn btn-lime btn-nav" type="button" data-open-contact>Start a project</button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ FULL-BLEED LIVING 3D GLASS HERO ============ -->
+    <section class="hero" id="top">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          <span class="line"><span>We shape</span></span>
+          <span class="line"><span>digital work with</span></span>
+          <span class="line"><span><em>quiet conviction.</em></span></span>
+        </h1>
+        <p class="hero-sub">Independent product UX and web studio. One pair of senior hands, zero account layers — crafted for founders who care how their product feels the moment someone lands.</p>
+        <div class="hero-actions">
+          <button class="btn btn-lime" type="button" data-open-contact>
+            Start a conversation
+            <span class="btn-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <a class="quiet-link" href="#work">Explore selected work ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-bottom">
+        <span>19.07° N · 72.87° E — India, working worldwide</span>
+        <span class="hero-scroll">Scroll <span class="scroll-line" aria-hidden="true"><i></i></span></span>
+        <span>Landing pages · Websites · UX audits</span>
+      </div>
+    </section>
+
+    <!-- ============ SCROLL-LUMINANCE MANIFESTO ============ -->
+    <section class="manifesto" aria-label="Studio manifesto">
+      <div class="shell">
+        <p class="manifesto-text" id="manifestoText">
+          <span class="mw">Most</span> <span class="mw">websites</span> <span class="mw">shout</span> <span class="mw">because</span> <span class="mw">they</span> <span class="mw">aren’t</span> <span class="mw">sure</span> <span class="mw">what</span> <span class="mw">they</span> <span class="mw">want</span> <span class="mw">to</span> <span class="mw">say.</span>
+          <span class="mw">We</span> <span class="mw">strip</span> <span class="mw">away</span> <span class="mw">the</span> <span class="mw">noise</span> <span class="mw">until</span> <span class="mw">only</span> <span class="mw">the</span> <span class="mw is-accent">useful,</span> <span class="mw">the</span> <span class="mw is-accent">honest,</span> <span class="mw">and</span> <span class="mw">the</span> <span class="mw is-accent">memorable</span> <span class="mw">remain.</span>
+        </p>
+        <div class="manifesto-foot">
+          <p>Thoughtful hierarchy, unhurried craft, and clean responsive code — priced transparently for your region.</p>
+          <span class="mono-note">Independent studio · Direct collaboration</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FULL-BLEED EDITORIAL WORK PLATES ============ -->
+    <section class="section" id="work">
+      <div class="shell">
+        <div class="editorial-head reveal">
+          <h2 class="section-title">Selected <em class="is-sky">experience.</em></h2>
+          <p>Three product worlds where clarity, pacing, and structural empathy turned complexity into calm. Select any plate to inspect the UX thinking.</p>
+        </div>
+
+        <div class="work-list-editorial">
+          <!-- Plate 01: Vayana — Guided Checkpoint Rail -->
+          <article class="plate reveal" role="button" tabindex="0" data-case-open="vayana" data-cursor="VIEW">
+            <div class="plate-visual pv-vayana" data-sheen>
+              <div class="plate-top">
+                <span>Financial services · B2B Lending</span>
+                <span>Illustrative artifact</span>
+              </div>
+              <div class="plate-center">
+                <div class="plate-giant-num" aria-hidden="true">01</div>
+                <div class="art-vayana" aria-hidden="true">
+                  <div class="av-head">
+                    <span>Business credit flow</span>
+                    <b>Step 2 of 4</b>
+                  </div>
+                  <div class="av-bar"><i style="width:52%;"></i></div>
+                  <div class="av-rail">
+                    <div class="av-step is-done">
+                      <span class="av-dot"></span>
+                      <div><strong>Eligibility snapshot</strong><small>Core parameters saved</small></div>
+                      <span class="av-chip">Done</span>
+                    </div>
+                    <div class="av-step is-now">
+                      <span class="av-dot"></span>
+                      <div><strong>Document staging</strong><small>2 of 3 proofs attached</small></div>
+                      <span class="av-chip is-lime">Active</span>
+                    </div>
+                    <div class="av-step">
+                      <span class="av-dot"></span>
+                      <div><strong>Inline verification</strong><small>Instant field feedback</small></div>
+                    </div>
+                    <div class="av-step">
+                      <span class="av-dot"></span>
+                      <div><strong>Transparent review</strong><small>Clear timeline &amp; owner</small></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="plate-line-bottom">Lending without the usual overwhelm.</div>
+            </div>
+            <div class="plate-copy">
+              <span class="plate-sector">Product UX · Flow simplification</span>
+              <h3>Vayana —<br>Loan origination</h3>
+              <p>Turning a dense business lending application into guided checkpoints with honest progress cues and zero surprise errors at the finish line.</p>
+              <span class="plate-cta">Inspect the thinking →</span>
+            </div>
+          </article>
+
+          <!-- Plate 02: Tata Motors Fleetverse — Corridor Telemetry Map -->
+          <article class="plate is-reverse reveal" role="button" tabindex="0" data-case-open="fleetverse" data-cursor="VIEW">
+            <div class="plate-visual pv-fleet" data-sheen>
+              <div class="plate-top">
+                <span>Commercial mobility · Operations</span>
+                <span>Illustrative artifact</span>
+              </div>
+              <div class="plate-center">
+                <div class="plate-giant-num" aria-hidden="true">02</div>
+                <div class="art-fleet" aria-hidden="true">
+                  <div class="af-top">
+                    <div><span class="af-label">Active fleet</span><strong>148</strong></div>
+                    <div><span class="af-label">Needs attention</span><strong class="is-lime">04</strong></div>
+                    <span class="af-badge">Exception-first</span>
+                  </div>
+                  <div class="af-map">
+                    <svg viewBox="0 0 320 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M18 86 C64 82, 86 58, 128 56 S212 72, 246 42 S288 26, 304 22" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-dasharray="4 4"/>
+                      <path d="M18 86 C64 82, 86 58, 128 56 S212 72, 246 42" stroke="rgba(255,255,255,0.78)" stroke-width="1.8" stroke-linecap="round"/>
+                      <circle cx="18" cy="86" r="3" fill="rgba(255,255,255,0.72)"/>
+                      <circle cx="128" cy="56" r="3" fill="rgba(255,255,255,0.52)"/>
+                      <circle cx="246" cy="42" r="9" fill="rgba(255,255,255,0.16)"/>
+                      <circle cx="246" cy="42" r="3.8" fill="#ffffff"/>
+                      <circle cx="304" cy="22" r="2.8" fill="rgba(255,255,255,0.34)"/>
+                      <text x="16" y="106" fill="rgba(255,255,255,0.48)" font-family="IBM Plex Mono, monospace" font-size="8.5">MUM</text>
+                      <text x="116" y="44" fill="rgba(255,255,255,0.48)" font-family="IBM Plex Mono, monospace" font-size="8.5">AMD</text>
+                      <text x="234" y="26" fill="#f4f4f6" font-family="IBM Plex Mono, monospace" font-size="8.5">FLAG · 04</text>
+                      <text x="286" y="13" fill="rgba(255,255,255,0.42)" font-family="IBM Plex Mono, monospace" font-size="8.5">DEL</text>
+                    </svg>
+                  </div>
+                  <div class="af-alert">
+                    <span class="af-pulse"></span>
+                    <span>Route 14 · Maintenance cue surfaced above routine logs</span>
+                  </div>
+                </div>
+              </div>
+              <div class="plate-line-bottom">Calm precision for fleets in motion.</div>
+            </div>
+            <div class="plate-copy">
+              <span class="plate-sector">Mobility · Information hierarchy</span>
+              <h3>Tata Motors —<br>Fleetverse</h3>
+              <p>Reordering high-density telemetry so teams isolate urgent vehicle exceptions instantly without drowning in routine operational noise.</p>
+              <span class="plate-cta">Inspect the thinking →</span>
+            </div>
+          </article>
+
+          <!-- Plate 03: Rediff — Editorial Reader Hierarchy Sheet on Acid-Lime Poster -->
+          <article class="plate reveal" role="button" tabindex="0" data-case-open="rediff" data-cursor="VIEW">
+            <div class="plate-visual pv-rediff">
+              <div class="plate-top">
+                <span>High-volume content · UX audit</span>
+                <span>Illustrative artifact</span>
+              </div>
+              <div class="plate-center">
+                <div class="plate-giant-num" aria-hidden="true">03</div>
+                <div class="art-rediff" aria-hidden="true">
+                  <div class="ar-chrome">
+                    <span class="ar-dots"><i></i><i></i><i></i></span>
+                    <span class="ar-url">Hierarchy review · Desktop + Mobile</span>
+                  </div>
+                  <div class="ar-nav">
+                    <b class="is-on">Top</b><span>Business</span><span>Tech</span><span>Culture</span>
+                    <em>01 · Flattened</em>
+                  </div>
+                  <div class="ar-body">
+                    <div class="ar-lead">
+                      <span class="ar-kicker">Lead story · 02 Clear scale</span>
+                      <div class="ar-headline">Editorial weight tuned for rapid scanning.</div>
+                      <div class="ar-lines"><i style="width:94%;"></i><i style="width:82%;"></i><i style="width:66%;"></i></div>
+                    </div>
+                    <div class="ar-side">
+                      <div class="ar-brief"><span>Brief</span><i style="width:88%;"></i><i style="width:62%;"></i></div>
+                      <div class="ar-brief"><span>Brief</span><i style="width:78%;"></i><i style="width:54%;"></i></div>
+                      <div class="ar-pin">03 · 62ch measure</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="plate-line-bottom">Signal rising cleanly through density.</div>
+            </div>
+            <div class="plate-copy">
+              <span class="plate-sector">Content platform · UX review</span>
+              <h3>Rediff —<br>Experience review</h3>
+              <p>Untangling competing links and crowded navigation into a clear editorial rhythm readers can actually scan on desktop and mobile.</p>
+              <span class="plate-cta">Inspect the thinking →</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="honesty-note">Selected professional experience and illustrative previews created to communicate UX structure. Detailed context and individual contributions can be shared on request. These are not represented as UX Reflections client engagements.</p>
+      </div>
+    </section>
+
+    <!-- ============ DARKROOM OPTICAL CLARITY SPLITTER ============ -->
+    <section class="section clarity-band" id="clarity">
+      <div class="shell">
+        <div class="editorial-head reveal">
+          <h2 class="section-title">What restraint <em>actually</em> looks like.</h2>
+          <p>Drag the divider across the darkroom plate to compare a typical noisy pitch against the same product edited down to one confident decision path. Illustrative demo.</p>
+        </div>
+
+        <div class="proof-toolbar reveal">
+          <div class="proof-legend">
+            <span><i class="sw sw-b" aria-hidden="true"></i>Before: competing signals</span>
+            <span><i class="sw sw-a" aria-hidden="true"></i>After: quiet conviction</span>
+          </div>
+          <div class="proof-toggle" role="group" aria-label="Comparison view">
+            <button type="button" data-split-preset="94">Before</button>
+            <button type="button" class="is-active" data-split-preset="50">Split</button>
+            <button type="button" data-split-preset="4">After</button>
+          </div>
+        </div>
+
+        <div class="compare-stage reveal" id="compare-stage" data-cursor="DRAG">
+          <div class="compare-layer compare-before" aria-hidden="true">
+            <div class="mock-top"><span>Before — cluttered SaaS landing</span><span>No clear priority</span></div>
+            <div>
+              <div class="mock-noise-pills"><span>All-in-one</span><span>New release</span><span>Built for teams</span></div>
+              <div class="mock-before-h">Manage all your business processes in one modern digital platform</div>
+              <div class="mock-before-btns"><span>Get started</span><span>Watch video</span><span>Download PDF</span><span>Contact sales</span></div>
+              <div class="mock-before-boxes">
+                <div><strong>Core engine</strong>Flexible workflow modules designed to help teams work better.</div>
+                <div><strong>Unified hub</strong>Everything connected in one workspace built for growth.</div>
+                <div><strong>Live reporting</strong>Dashboards so stakeholders stay aligned every day.</div>
+              </div>
+            </div>
+            <div class="mono-note">4 competing actions · vague promise · zero concrete scope</div>
+          </div>
+
+          <div class="compare-layer compare-after" aria-hidden="true">
+            <div class="mock-top"><span>After — clarified direction</span><span style="color:var(--lime);">Edited down</span></div>
+            <div class="mock-after-grid">
+              <div>
+                <div class="mock-after-h">Approve vendor invoices in <em>one calm hour.</em></div>
+                <p class="mock-after-sub">Finance leads route bills, verify tax codes, and clear payouts in a single auditable checklist.</p>
+                <span class="mock-after-cta">Book a 20-minute walkthrough</span>
+              </div>
+              <div class="mock-after-facts">
+                <div><span>Setup time</span><b>Under 15 min</b></div>
+                <div><span>Built for</span><b>Finance leads</b></div>
+                <div><span>Starting price</span><b>$79 / month</b></div>
+              </div>
+            </div>
+            <div class="mono-note" style="color:var(--lime);">1 primary action · concrete outcome · instant trust</div>
+          </div>
+
+          <div class="compare-handle" id="compare-handle" role="slider" tabindex="0" aria-label="Drag to compare before and after UX clarity" aria-valuemin="4" aria-valuemax="96" aria-valuenow="50">
+            <div class="compare-knob" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 6L3 10L7 14M13 6L17 10L13 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CAPABILITIES LEDGER + KINETIC STAGE ============ -->
+    <section class="section" id="capabilities">
+      <div class="shell">
+        <div class="editorial-head reveal">
+          <h2 class="section-title">Craft across <em class="is-ivory">five</em> disciplines.</h2>
+          <p>Hover or click any line to inspect what actually ships — clean strategy, expressive interfaces, and code built to last.</p>
+        </div>
+
+        <div class="cap-layout">
+          <div class="cap-list">
+            <div class="cap-item is-open">
+              <button class="cap-toggle" type="button" aria-expanded="true">
+                <span class="cap-name">Landing pages &amp; one-pagers</span>
+                <span class="cap-meta">5–8 days</span>
+                <span class="cap-plus" aria-hidden="true"></span>
+              </button>
+              <div class="cap-panel"><div class="cap-panel-in"><p>A sharp, story-led page designed to explain what you do inside five seconds and turn curiosity into real project enquiries.</p></div></div>
+            </div>
+            <div class="cap-item">
+              <button class="cap-toggle" type="button" aria-expanded="false">
+                <span class="cap-name">Company websites</span>
+                <span class="cap-meta">12–18 days</span>
+                <span class="cap-plus" aria-hidden="true"></span>
+              </button>
+              <div class="cap-panel"><div class="cap-panel-in"><p>A cohesive 5–7 page home online uniting clear architecture, distinctive typography, and fast responsive engineering.</p></div></div>
+            </div>
+            <div class="cap-item">
+              <button class="cap-toggle" type="button" aria-expanded="false">
+                <span class="cap-name">UX audits</span>
+                <span class="cap-meta">4–6 days</span>
+                <span class="cap-plus" aria-hidden="true"></span>
+              </button>
+              <div class="cap-panel"><div class="cap-panel-in"><p>An honest expert walkthrough uncovering friction, hierarchy drift, and hesitation — delivered as a prioritised fix roadmap.</p></div></div>
+            </div>
+            <div class="cap-item">
+              <button class="cap-toggle" type="button" aria-expanded="false">
+                <span class="cap-name">Motion &amp; front-end craft</span>
+                <span class="cap-meta">Built in</span>
+                <span class="cap-plus" aria-hidden="true"></span>
+              </button>
+              <div class="cap-panel"><div class="cap-panel-in"><p>Tactile transitions, responsive canvases, and deliberate pacing that respect performance and reduced-motion preferences.</p></div></div>
+            </div>
+            <div class="cap-item">
+              <button class="cap-toggle" type="button" aria-expanded="false">
+                <span class="cap-name">Search &amp; launch foundations</span>
+                <span class="cap-meta">Included</span>
+                <span class="cap-plus" aria-hidden="true"></span>
+              </button>
+              <div class="cap-panel"><div class="cap-panel-in"><p>Semantic HTML5, structured JSON-LD schema, Open Graph previews, sitemap, robots, and AA contrast baked in before launch.</p></div></div>
+            </div>
+          </div>
+
+          <div class="cap-stage reveal" aria-hidden="true">
+            <div style="display:flex;justify-content:space-between;" class="mono-note"><span>Preview</span><span id="capStageLabel" style="color:var(--lime);">Landing pages</span></div>
+
+            <div class="cap-preview is-on">
+              <div class="cap-preview-big">First <em>impression</em><br>that converts.</div>
+              <div class="cap-preview-list">
+                <span>Positioning &amp; hierarchy <b>Included</b></span>
+                <span>Responsive design &amp; build <b>Included</b></span>
+                <span>On-page SEO metadata <b>Included</b></span>
+              </div>
+            </div>
+
+            <div class="cap-preview">
+              <div class="cap-preview-big">A home built to <em>outlast</em> trends.</div>
+              <div class="cap-preview-list">
+                <span>5–7 custom pages <b>Scoped</b></span>
+                <span>Reusable type &amp; spacing system <b>Included</b></span>
+                <span>Deployment handoff <b>Vercel / Netlify</b></span>
+              </div>
+            </div>
+
+            <div class="cap-preview">
+              <div class="cap-preview-big">Spot what’s <em>quietly</em> costing trust.</div>
+              <div class="cap-preview-list">
+                <span>Annotated journey review <b>Actionable</b></span>
+                <span>Mobile reading &amp; touch pass <b>Included</b></span>
+                <span>Prioritised roadmap <b>4–6 days</b></span>
+              </div>
+            </div>
+
+            <div class="cap-preview">
+              <div class="cap-preview-big">Motion that <em>earns</em> its frame.</div>
+              <div class="cap-preview-list">
+                <span>Pointer &amp; scroll choreography <b>60fps</b></span>
+                <span>Reduced-motion fallbacks <b>Respected</b></span>
+                <span>Zero bloated libraries <b>Pure code</b></span>
+              </div>
+            </div>
+
+            <div class="cap-preview">
+              <div class="cap-preview-big">Ready to be <em>found.</em></div>
+              <div class="cap-preview-list">
+                <span>JSON-LD Service + FAQ graph <b>Valid</b></span>
+                <span>Open Graph &amp; Twitter meta <b>Configured</b></span>
+                <span>Sitemap &amp; robots.txt <b>Ready</b></span>
+              </div>
+            </div>
+
+            <span class="mono-note">Direct senior delivery · Clean code</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTIMATE STUDIO MANIFESTO + LIVE WORLD CLOCKS ============ -->
+    <section class="section" id="studio" style="border-top:1px solid var(--line-soft);">
+      <div class="shell studio-split">
+        <div class="studio-plate reveal" data-sheen>
+          <span class="mono-note">Studio ethos · India / Worldwide</span>
+          <blockquote class="studio-quote">“The person who listens on day one pushes the <em>final pixel.</em>”</blockquote>
+          <div class="clock-strip">
+            <div><span>Mumbai</span><b data-clock="Asia/Kolkata">--:--</b></div>
+            <div><span>London</span><b data-clock="Europe/London">--:--</b></div>
+            <div><span>New York</span><b data-clock="America/New_York">--:--</b></div>
+            <div><span>Singapore</span><b data-clock="Asia/Singapore">--:--</b></div>
+          </div>
+        </div>
+
+        <div class="studio-right reveal">
+          <h2 class="section-title">Built by hand,<br>never by <em class="is-sky">template.</em></h2>
+          <p>UX Reflections is intentionally small. There are no account managers translating your feedback, no junior handoffs behind the scenes, and no bloated discovery decks keeping your launch stuck in committee.</p>
+          <p>You get clear product thinking, art-directed visual craft, and clean front-end code — shaped directly around what makes your business credible and unmistakably yours.</p>
+
+          <div class="commitments">
+            <div class="commitment-row"><strong>Honest scope</strong><span>Clear deliverables and fixed ranges before any work begins.</span></div>
+            <div class="commitment-row"><strong>Sharp pacing</strong><span>Typical engagements ship in 4–18 working days, not quarters.</span></div>
+            <div class="commitment-row"><strong>Lasting handoff</strong><span>Clean, accessible, SEO-ready files you fully own.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRANSPARENT SCOPE & PRICING LEDGER ============ -->
+    <section class="section pricing-band" id="pricing">
+      <div class="shell">
+        <div class="editorial-head reveal">
+          <h2 class="section-title">Clear scope, <em>honest</em> pricing.</h2>
+          <div class="currency-bar">
+            <p class="currency-note">Indicative project ranges shown for your browsing region. Exact terms confirmed in your written proposal.</p>
+            <div class="region-badge" id="regionBadge" aria-live="polite">
+              <span class="region-dot" aria-hidden="true"></span>
+              <span id="regionLabel">Region detected · USD ($)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scope-ledger">
+          <article class="scope-row reveal">
+            <div>
+              <h3>Landing pages</h3>
+              <span class="scope-fit">Launches, waitlists, and focused offers</span>
+            </div>
+            <div>
+              <p>A conversion-focused one-page website designed and built to make your offer unmistakable and invite action.</p>
+              <div class="scope-tags"><span>Copy hierarchy</span><span>Responsive code</span><span>SEO basics</span></div>
+            </div>
+            <div class="scope-right">
+              <div class="scope-price" data-price-inr="₹10,000–15,000" data-price-eur="€229–349" data-price-usd="$249–399">$249–399</div>
+              <div class="scope-time">Typically 5–8 working days</div>
+              <button class="btn btn-outline btn-sm" type="button" data-open-contact data-plan="Landing page">Start this scope</button>
+            </div>
+          </article>
+
+          <article class="scope-row reveal">
+            <div>
+              <h3>Company websites</h3>
+              <span class="scope-fit">Growing businesses needing presence &amp; craft</span>
+            </div>
+            <div>
+              <p>A considered 5–7 page digital home uniting information architecture, distinctive typography, motion, and responsive engineering.</p>
+              <div class="scope-tags"><span>5–7 custom pages</span><span>Interactive states</span><span>Schema &amp; launch</span></div>
+            </div>
+            <div class="scope-right">
+              <div class="scope-price" data-price-inr="₹25,000–35,000" data-price-eur="€899–1,299" data-price-usd="$999–1,499">$999–1,499</div>
+              <div class="scope-time">Typically 12–18 working days</div>
+              <button class="btn btn-lime btn-sm" type="button" data-open-contact data-plan="Company website">Start this scope</button>
+            </div>
+          </article>
+
+          <article class="scope-row reveal">
+            <div>
+              <h3>UX audits</h3>
+              <span class="scope-fit">Products &amp; sites leaking clarity or sign-ups</span>
+            </div>
+            <div>
+              <p>An expert diagnostic walkthrough turning confusing journeys and friction points into a prioritised improvement plan.</p>
+              <div class="scope-tags"><span>Annotated findings</span><span>Mobile usability</span><span>Fix roadmap</span></div>
+            </div>
+            <div class="scope-right">
+              <div class="scope-price" data-price-inr="₹15,000–25,000" data-price-eur="€279–449" data-price-usd="$299–499">$299–499</div>
+              <div class="scope-time">Typically 4–6 working days</div>
+              <button class="btn btn-outline btn-sm" type="button" data-open-contact data-plan="UX audit">Start this scope</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="shell faq-shell">
+        <div class="faq-head reveal">
+          <h2 class="section-title">Good to <em class="is-ivory">know.</em></h2>
+          <p>Short, straight answers before we jump on a call.</p>
+        </div>
+        <div class="reveal">
+          <div class="faq-item is-open">
+            <button type="button" aria-expanded="true"><span>Who do you work with?</span><i aria-hidden="true"></i></button>
+            <div class="faq-panel"><div><p>Startups, founders, and growing businesses looking for a thoughtful website or a clearer user experience. We work with clients in India and internationally across time zones.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false"><span>Can you both design and build the website?</span><i aria-hidden="true"></i></button>
+            <div class="faq-panel"><div><p>Yes. Landing pages and company websites include interface design, responsive front-end development, on-page SEO foundations, structured data, and deployment support.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false"><span>What happens before we start a project?</span><i aria-hidden="true"></i></button>
+            <div class="faq-panel"><div><p>We have a short conversation about your goals, audience, scope, and timeline, then share a clear written proposal with fixed pricing before any work begins.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false"><span>Can you help after launch?</span><i aria-hidden="true"></i></button>
+            <div class="faq-panel"><div><p>Yes. We can discuss follow-up iterations, additional pages, or ongoing UX support based on what your business needs next.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STARRY HORIZON FINALE ============ -->
+    <section class="night" id="contact">
+      <canvas id="starCanvas" aria-hidden="true"></canvas>
+      <div class="horizon-bloom" aria-hidden="true"></div>
+      <div class="night-inner">
+        <h2 class="night-title">Have something<br>worth <em>making well?</em></h2>
+        <p class="night-sub">Tell us what you are building, what feels stuck, or the page you want to launch. Direct reply, no sales script.</p>
+        <div class="night-actions">
+          <button class="btn btn-lime" type="button" data-open-contact>
+            Start a conversation
+            <span class="btn-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <button class="btn btn-outline" type="button" data-copy-email>hello@uxreflections.studio</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer-top">
+        <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span><span>UX Reflections<sup>®</sup></span></a>
+        <div class="footer-links">
+          <a href="#work">Work</a>
+          <a href="#clarity">Clarity lab</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#studio">Studio</a>
+          <a href="#pricing">Scope</a>
+          <a href="mailto:hello@uxreflections.studio">Email</a>
+        </div>
+      </div>
+      <div class="footer-word" aria-hidden="true">UX Reflections</div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> UX Reflections®. Made with intent.</span>
+        <span>India · Working worldwide</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mm-top">
+      <span class="brand"><span class="brand-dot" aria-hidden="true"></span><span>UX Reflections®</span></span>
+      <button class="mm-close" id="menuClose" type="button" aria-label="Close menu"><span></span><span></span></button>
+    </div>
+    <nav class="mm-links" aria-label="Mobile navigation">
+      <a href="#work">Work</a>
+      <a href="#clarity">Clarity lab</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#studio">Studio</a>
+      <a href="#pricing">Scope</a>
+    </nav>
+    <button class="btn btn-lime" type="button" data-open-contact>Start a conversation</button>
+  </div>
+
+  <!-- Case-Study Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="case-drawer" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-header-meta" id="case-drawer-meta">Selected experience</span>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="Close drawer">
+        <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="case-drawer-body"></div>
+    <div class="drawer-footer">
+      <span class="drawer-cta-note">Facing a similar UX problem?</span>
+      <button class="btn btn-lime btn-sm" type="button" data-open-contact data-plan="UX audit">Discuss an audit</button>
+    </div>
+  </aside>
+
+  <!-- Split Contact Dialog -->
+  <dialog class="contact" id="contactDialog" aria-labelledby="contactTitle">
+    <div class="contact-form">
+      <button class="contact-close" id="contactClose" type="button" aria-label="Close"><span></span><span></span></button>
+      <div class="contact-left">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h3 id="contactTitle">Let’s build something <em>memorable.</em></h3>
+        <p>Share a short note about what you are launching or fixing. Direct reply, no scripts.</p>
+        <div class="contact-direct">
+          <span class="mono-note">Email directly</span>
+          <a href="mailto:hello@uxreflections.studio">hello@uxreflections.studio</a>
+        </div>
+      </div>
+      <form class="contact-right" id="contactForm">
+        <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" type="text" placeholder="Jane Doe"></div>
+        <div class="field"><label for="cf-company">Company or URL (optional)</label><input id="cf-company" name="company" type="text" placeholder="example.com"></div>
+        <div class="field">
+          <label for="cf-plan">Scope</label>
+          <select id="cf-plan" name="plan">
+            <option value="Landing page / one-pager">Landing page / one-pager</option>
+            <option value="Company website (5–7 pages)">Company website (5–7 pages)</option>
+            <option value="UX audit">UX audit</option>
+            <option value="Custom scope">Something custom</option>
+          </select>
+        </div>
+        <div class="field"><label for="cf-message">Brief context</label><textarea id="cf-message" name="message" placeholder="What should this solve?"></textarea></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-lime" type="submit" style="flex:1;height:46px;box-shadow:none;">Open email draft</button>
+          <button class="btn btn-outline" type="button" id="copyBriefBtn" style="height:46px;">Copy brief</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
