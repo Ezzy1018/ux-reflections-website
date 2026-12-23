@@ -880,7 +880,7 @@
 
   // Showcase filter chips
   const filterChips = $$('.showcase-chip');
-  const showcaseCards = $$('#showcaseGrid .showcase-card');
+  const showcaseCards = $$('#showcaseGrid .showcase-plate, #showcaseGrid .showcase-card');
   const showcaseCount = $('#showcaseCount');
   filterChips.forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -932,7 +932,7 @@
         </div>
         ${tab === 'flow'
           ? `<div class="artifact-frame"><div class="artifact-caption">Key structural &amp; UX decisions powering ${s.title}.</div><div class="flow-diagram">${s.steps.map((st) => `<div class="flow-stage"><span class="flow-stage-num">${st.n}</span><div><strong>${st.title}</strong><span>${st.desc}</span></div><span class="flow-tag">${st.tag}</span></div>`).join('')}</div></div>`
-          : `<div class="drawer-shot-frame"><img src="${s.image}" alt="${s.title} live website screenshot" loading="lazy"></div><dl class="case-facts"><div class="case-fact"><dt>Role</dt><dd>${s.role}</dd></div><div class="case-fact"><dt>Sector</dt><dd>${s.sector}</dd></div><div class="case-fact"><dt>Live URL</dt><dd><a class="plate-link" href="${s.liveUrl}" target="_blank" rel="noopener noreferrer">${s.domain} ↗</a></dd></div></dl><div class="case-narrative"><div><h4>The brief</h4><p>${s.challenge}</p></div><div><h4>The craft</h4><p>${s.approach}</p></div><div><h4>Key highlights</h4><ul class="drawer-highlight-list">${s.highlights.map((h) => `<li>${h}</li>`).join('')}</ul></div></div>`}
+          : `<div class="drawer-shot-frame"><img src="${s.image}" alt="${s.title} live website screenshot" width="1440" height="900"></div><dl class="case-facts"><div class="case-fact"><dt>Role</dt><dd>${s.role}</dd></div><div class="case-fact"><dt>Sector</dt><dd>${s.sector}</dd></div><div class="case-fact"><dt>Live URL</dt><dd><a class="plate-link" href="${s.liveUrl}" target="_blank" rel="noopener noreferrer">${s.domain} ↗</a></dd></div></dl><div class="case-narrative"><div><h4>The brief</h4><p>${s.challenge}</p></div><div><h4>The craft</h4><p>${s.approach}</p></div><div><h4>Key highlights</h4><ul class="drawer-highlight-list">${s.highlights.map((h) => `<li>${h}</li>`).join('')}</ul></div></div>`}
         <p class="honesty-note" style="margin-top:4px;">Captured directly from the live production URL. Click “Visit live site” below to explore it interactively.</p>`;
       $$('[data-tab]', dBody).forEach((b) => b.addEventListener('click', () => render(b.dataset.tab)));
     };
