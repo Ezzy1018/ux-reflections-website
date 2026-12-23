@@ -743,76 +743,168 @@
   });
 
   /* ------------------------------------------------------------------------
-     11. Case-Study Drawer
+     11. Live Work Showcase Filter & Case-Study Drawer
      ------------------------------------------------------------------------ */
   const CASE_STUDIES = {
-    vayana: {
-      meta: 'Financial services · Product UX · Selected professional experience',
-      title: 'Vayana — Loan origination',
-      href: `${ROOT}work/vayana-loan-origination.html`,
-      summaryLine: 'Illustrative summary of flow simplification across business lending.',
-      problemShort: 'Upfront document overload and unclear progress state.',
-      leverShort: 'Progressive staging with inline validation feedback.',
-      role: 'Product UX & Flow Simplification',
-      sector: 'B2B Financial Services',
-      focus: 'Multi-step lending journey',
-      challenge: 'Complex business lending applications often overwhelm applicants with upfront document demands, fragmented verification steps, and unclear progress — driving hesitation before completion.',
-      approach: 'Restructured the journey into clear sequential checkpoints with plain-language requirements, progressive disclosure of edge-case fields, and predictable status cues across each stage.',
-      outcome: 'A calmer, more focused application experience where applicants always understand what is needed now, what follows next, and where their submission stands.',
+    'brothers-kitchen': {
+      meta: 'Hospitality · Ordering Web App · Live Production',
+      title: "Brother's Kitchen",
+      href: `${ROOT}work/brothers-kitchen.html`,
+      liveUrl: 'https://brothers-kitchen-site-vert.vercel.app/',
+      domain: 'brothers-kitchen-site-vert.vercel.app',
+      image: `${ROOT}assets/work/brothers-kitchen.jpg`,
+      role: 'Art Direction & Front-End Build',
+      sector: 'Hospitality / Food Ordering',
+      focus: 'Editorial menu & WhatsApp cart',
+      summaryLine: 'Late-night multicuisine ordering experience for Chhatarpur, South Delhi.',
+      challenge: 'Most local restaurant websites feel generic or push diners straight into high-commission aggregators. Brother’s Kitchen needed a distinct, appetizing home that turns browsing into direct orders.',
+      approach: 'Paired deep charcoal warmth and high-contrast editorial typography with vibrant food photography, a dedicated Momo Lab, and a live bag flow handing straight off to WhatsApp.',
+      outcome: 'A fast, unmistakable dining showcase open till 1 AM with clear pricing, instant call/WhatsApp actions, and zero ordering friction.',
+      highlights: [
+        '6-style Momo Lab, tandoor, thalis & combos catalog',
+        'Live persistent bag with ₹0→checkout WhatsApp handoff',
+        'High-contrast late-night editorial art direction'
+      ],
       steps: [
-        { n: '01', title: 'Intent & eligibility snapshot', desc: 'Collect core loan parameters first before requesting heavy documentation.', tag: 'Low friction' },
-        { n: '02', title: 'Guided document staging', desc: 'Group required proofs with clear format hints and save-and-resume checkpoints.', tag: 'Progressive' },
-        { n: '03', title: 'Live verification feedback', desc: 'Surface validation issues inline beside the affected field rather than at final submit.', tag: 'Clarity' },
-        { n: '04', title: 'Transparent review state', desc: 'Replace vague waiting screens with exact next actions and timeline expectations.', tag: 'Trust' }
+        { n: '01', title: 'Appetite-first hero', desc: 'Moody studio food plating beside bold LIVE, LOVE, EAT display type and live 1 AM status.', tag: 'Impact' },
+        { n: '02', title: 'Direct navigation', desc: 'One-click access to Full Menu, Momo Lab, Thalis & Combos, Location, and live Bag total.', tag: 'Clarity' },
+        { n: '03', title: 'Commission-free ordering', desc: 'Sticky WhatsApp Direct ordering CTA removes aggregator friction on mobile and desktop.', tag: 'Conversion' },
+        { n: '04', title: 'Fast responsive build', desc: 'Lightweight static front-end deployed on Vercel for instant menu loading.', tag: 'Performance' }
       ]
     },
-    fleetverse: {
-      meta: 'Mobility · Product design · Selected professional experience',
-      title: 'Tata Motors — Fleetverse',
-      href: `${ROOT}work/tata-motors-fleetverse.html`,
-      summaryLine: 'Illustrative summary of operational hierarchy for commercial fleets.',
-      problemShort: 'High-density telemetry burying urgent fleet exceptions.',
-      leverShort: 'Exception-first overview with consistent asset rows.',
-      role: 'Information Hierarchy & Workflows',
-      sector: 'Commercial Mobility',
-      focus: 'Fleet operations clarity',
-      challenge: 'Operational mobility platforms juggle vehicle status, routing context, maintenance signals, and multi-role actions — creating dense screens that slow daily decision-making.',
-      approach: 'Organised dense fleet information into predictable structural bands, prioritising actionable exceptions above background telemetry and establishing clear visual separation between overview and task views.',
-      outcome: 'An operational experience designed to help teams scan status rapidly, isolate what needs attention, and act with confidence across devices.',
+    rodiwala: {
+      meta: 'Construction · B2B Commerce · Live Production',
+      title: 'RodiWala',
+      href: `${ROOT}work/rodiwala.html`,
+      liveUrl: 'https://rodiwala.vercel.app/',
+      domain: 'rodiwala.vercel.app',
+      image: `${ROOT}assets/work/rodiwala.jpg`,
+      role: 'Brand Positioning & Lead-Gen Web Build',
+      sector: 'Construction Materials / B2B',
+      focus: 'Zero-friction direct quote flow',
+      summaryLine: 'India-wide construction material supplier with direct WhatsApp quote routing.',
+      challenge: 'B2B material buyers don’t want bloated e-commerce carts or ambiguous pricing — they want fast availability, delivered rates, and a human answer for their site location.',
+      approach: 'Built an industrial forest-green & cream visual identity anchored by direct Hinglish copy (“Construction material chahiye? Rodiwala se mangwao.”) and clear Get Quote / Call Now actions.',
+      outcome: 'A credible, high-trust supplier website structured around one direct conversation instead of checkout guesswork.',
+      highlights: [
+        'Hinglish-friendly hero copy built for real Indian buyers',
+        '5 core materials with direct WhatsApp & phone quoting',
+        'High-contrast forest green & lime industrial palette'
+      ],
       steps: [
-        { n: '01', title: 'Exception-first overview', desc: 'Separate vehicles needing immediate attention from healthy running operations.', tag: 'Scanability' },
-        { n: '02', title: 'Structured fleet grouping', desc: 'Consistent metadata rows so teams compare routes, status, and readiness at a glance.', tag: 'Hierarchy' },
-        { n: '03', title: 'Focused detail drill-down', desc: 'Reveal deeper logs and maintenance actions only when a specific asset is selected.', tag: 'Calm density' },
-        { n: '04', title: 'Consistent action placement', desc: 'Predictable primary controls across operational modules to reduce cognitive switching.', tag: 'Speed' }
+        { n: '01', title: 'Immediate buyer clarity', desc: 'Plain-language headline speaks directly to contractors and builders in seconds.', tag: 'Voice' },
+        { n: '02', title: 'Trust stats strip', desc: 'India-wide enquiries, 5 core materials, 1 direct conversation, 0 checkout guesswork.', tag: 'Proof' },
+        { n: '03', title: 'Dual primary actions', desc: 'Get Quote (WhatsApp) and Call Now sit front-and-center above the fold.', tag: 'Conversion' },
+        { n: '04', title: 'Industrial art direction', desc: 'Deep forest gradient over authentic concrete mixer imagery establishes reliability.', tag: 'Brand' }
       ]
     },
-    rediff: {
-      meta: 'Content · UX review · Selected professional experience',
-      title: 'Rediff — Experience review',
-      href: `${ROOT}work/rediff-experience-review.html`,
-      summaryLine: 'Illustrative summary of editorial discovery and hierarchy review.',
-      problemShort: 'Competing links diluting navigation and story priority.',
-      leverShort: 'Disciplined scale steps and grouped category taxonomy.',
-      role: 'Usability Audit & Structure Review',
-      sector: 'Digital Media & Content',
-      focus: 'Discovery & page structure',
-      challenge: 'High-volume content platforms accumulate competing links, inconsistent visual weight, and crowded navigation over time, making it harder for readers to locate key stories and sections.',
-      approach: 'Conducted a systematic review across core discovery journeys — evaluating typographic contrast, navigation grouping, scannability, ad-to-content balance, and mobile reading comfort.',
-      outcome: 'A prioritised, practical improvement map distinguishing quick hierarchy wins from deeper structural reorganisations.',
+    'aural-core': {
+      meta: 'Hardware · Product Launch · Live Production',
+      title: 'Aural Core',
+      href: `${ROOT}work/aural-core.html`,
+      liveUrl: 'https://aural-core.vercel.app/',
+      domain: 'aural-core.vercel.app',
+      image: `${ROOT}assets/work/aural-core.jpg`,
+      role: 'Creative Direction & Motion Showcase',
+      sector: 'Consumer Audio Hardware',
+      focus: 'Minimalist scroll-led launch page',
+      summaryLine: 'Studio-lit wireless audio launch experience crafted around pure visual restraint.',
+      challenge: 'Hardware launches often bury the product beneath loud badges and spec walls. Aural Core explores the opposite: let light, proportion, and typography carry the entire story.',
+      approach: 'Framed floating earbuds against a soft monochrome studio sweep with monumental mixed sans/italic-serif wordmark typography and uncluttered scroll cues.',
+      outcome: 'A calm, flagship-grade product showcase that elevates perceived hardware craft from the very first frame.',
+      highlights: [
+        'Monumental grotesque + italic serif pairing',
+        'Soft monochrome studio lighting & depth shadow',
+        'Clean scroll-driven narrative into engineering & pre-order'
+      ],
       steps: [
-        { n: '01', title: 'Navigation load audit', desc: 'Flag duplicated categories and flatten competing top-level links into clear groups.', tag: 'High impact' },
-        { n: '02', title: 'Editorial hierarchy rules', desc: 'Establish distinct scale steps so lead stories, briefs, and utility links never compete.', tag: 'Readability' },
-        { n: '03', title: 'Mobile reading rhythm', desc: 'Tighten line measure, touch targets, and spacing around dense article modules.', tag: 'Retention' },
-        { n: '04', title: 'Actionable priority queue', desc: 'Sequence findings by user friction and implementation effort for realistic delivery.', tag: 'Practical' }
+        { n: '01', title: 'Hero restraint', desc: 'Zero clutter above the fold — just product silhouette, mark, and scroll invitation.', tag: 'Minimalism' },
+        { n: '02', title: 'Editorial contrast', desc: 'Bold sans paired with refined italic serif gives the hardware immediate character.', tag: 'Typography' },
+        { n: '03', title: 'Progressive narrative', desc: 'Features, Engineering, and Pre-order reveal smoothly as visitors scroll.', tag: 'Pacing' },
+        { n: '04', title: 'Studio atmosphere', desc: 'Carefully balanced gray tonal gradients spotlight the product form.', tag: 'Craft' }
+      ]
+    },
+    'positivus-kadence': {
+      meta: 'Marketing · Agency Website · Live Production',
+      title: 'Positivus',
+      href: `${ROOT}work/positivus-kadence.html`,
+      liveUrl: 'https://positivus-kadence.netlify.app/',
+      domain: 'positivus-kadence.netlify.app',
+      image: `${ROOT}assets/work/positivus-kadence.jpg`,
+      role: 'UI Implementation & Conversion Architecture',
+      sector: 'Digital Marketing Agency',
+      focus: 'Service clarity & consultation flow',
+      summaryLine: 'Crisp high-contrast agency site turning SEO, PPC, and content enquiries into booked calls.',
+      challenge: 'Agency websites frequently blend together with dark gradients and vague slogans. Positivus needed sharp clarity, approachable energy, and a clear path to request a quote.',
+      approach: 'Used bright white canvas contrast, deep ink typography, signature lime accents, bespoke geometric vector illustration, and immediate social proof partner logos.',
+      outcome: 'A confident, scannable marketing presence where services, credibility, and consultation booking are effortless to spot.',
+      highlights: [
+        'Crisp geometric megaphone & social-proof hero layout',
+        'Dedicated consultation & quote request paths',
+        'Clean partner logo band reinforcing immediate trust'
+      ],
+      steps: [
+        { n: '01', title: 'Instant value prop', desc: 'Clear headline and concise service list explain the agency within five seconds.', tag: 'Clarity' },
+        { n: '02', title: 'Signature illustration', desc: 'Custom geometric megaphone illustration anchors the brand identity cleanly.', tag: 'Visual' },
+        { n: '03', title: 'Consultation-first CTA', desc: 'Primary Book a consultation button and top-right Request a quote stay prominent.', tag: 'Leads' },
+        { n: '04', title: 'Partner strip', desc: 'Monochrome client/partner mark row grounds the opening viewport with authority.', tag: 'Trust' }
+      ]
+    },
+    'f1-pointcloud': {
+      meta: 'Creative Tech · 3D WebGL · Live Production',
+      title: 'F1 — Point Cloud Garage',
+      href: `${ROOT}work/f1-pointcloud.html`,
+      liveUrl: 'https://f1-pointcloud.vercel.app/',
+      domain: 'f1-pointcloud.vercel.app',
+      image: `${ROOT}assets/work/f1-pointcloud.jpg`,
+      role: 'Interactive 3D UX & WebGL Engineering',
+      sector: 'Motorsport / Creative Technology',
+      focus: 'Real-time point cloud garage',
+      summaryLine: 'Interactive 2024 Red Bull RB20 surface-sampled point cloud study with live telemetry.',
+      challenge: 'Complex 3D CAD assemblies are rarely joyful to inspect on the web. The goal was to make an engineering-grade F1 study feel dramatic, intuitive, and responsive inside a browser.',
+      approach: 'Built an obsidian garage HUD housing 0.60M–1.40M surface-sampled points with drag orbit, scroll zoom, click-to-explode component index, livery mode, and aerodynamic telemetry readouts.',
+      outcome: 'An unforgettable interactive showcase turning dense automotive geometry into an inviting tactile browser experience.',
+      highlights: [
+        '0.60M–1.40M point cloud density slider in real time',
+        'Interactive part-by-part explode & component index',
+        'Livery mode, auto-rotate, drag orbit & aero telemetry'
+      ],
+      steps: [
+        { n: '01', title: 'Cinematic entry', desc: 'Streamlined loading progress bar hands cleanly into the live 3D garage.', tag: 'Atmosphere' },
+        { n: '02', title: 'Spatial telemetry HUD', desc: 'Big-number metrics (Cloud Density, Drag, Downforce) frame the car without blocking it.', tag: 'UI Craft' },
+        { n: '03', title: 'Exploded inspection', desc: 'Click any individual component or trigger Explode All to study assembly geometry.', tag: 'Interactivity' },
+        { n: '04', title: 'Live visual controls', desc: 'Toggle Livery Mode, Auto-rotate, or Reset View directly from top-right pill controls.', tag: 'Control' }
       ]
     }
   };
+
+  // Showcase filter chips
+  const filterChips = $$('.showcase-chip');
+  const showcaseCards = $$('#showcaseGrid .showcase-card');
+  const showcaseCount = $('#showcaseCount');
+  filterChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter || 'all';
+      filterChips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      let shown = 0;
+      showcaseCards.forEach((card) => {
+        const cats = (card.dataset.category || '').split(/\s+/);
+        const match = f === 'all' || cats.includes(f);
+        card.classList.toggle('is-hidden', !match);
+        if (match) shown += 1;
+      });
+      if (showcaseCount) {
+        showcaseCount.textContent = `Showing ${shown} live ${shown === 1 ? 'production' : 'productions'}`;
+      }
+    });
+  });
 
   const backdrop = $('#drawer-backdrop');
   const drawer = $('#case-drawer');
   const dBody = $('#case-drawer-body');
   const dMeta = $('#case-drawer-meta');
   const dFullLink = $('#case-drawer-full');
+  const dLiveLink = $('#case-drawer-live');
   let lastEl = null;
 
   function closeDrawer() {
@@ -830,17 +922,18 @@
     track('case_open', { case_id: key });
     if (dMeta) dMeta.textContent = s.meta;
     if (dFullLink) dFullLink.href = s.href;
+    if (dLiveLink) dLiveLink.href = s.liveUrl;
     const render = (tab) => {
       dBody.innerHTML = `
         <h3 class="drawer-title" id="case-drawer-title">${s.title}</h3>
         <div class="drawer-tabs" role="tablist">
-          <button class="drawer-tab" type="button" role="tab" data-tab="overview" aria-selected="${tab === 'overview'}">Project context</button>
-          <button class="drawer-tab" type="button" role="tab" data-tab="flow" aria-selected="${tab === 'flow'}">Annotated UX flow</button>
+          <button class="drawer-tab" type="button" role="tab" data-tab="overview" aria-selected="${tab === 'overview'}">Overview &amp; Live View</button>
+          <button class="drawer-tab" type="button" role="tab" data-tab="flow" aria-selected="${tab === 'flow'}">Design Breakdown</button>
         </div>
         ${tab === 'flow'
-          ? `<div class="artifact-frame"><div class="artifact-caption">Illustrative UX structure — not a confidential client screenshot.</div><div class="flow-diagram">${s.steps.map((st) => `<div class="flow-stage"><span class="flow-stage-num">${st.n}</span><div><strong>${st.title}</strong><span>${st.desc}</span></div><span class="flow-tag">${st.tag}</span></div>`).join('')}</div></div>`
-          : `<div class="artifact-frame"><div class="artifact-caption">${s.summaryLine}</div><div class="flow-diagram"><div class="flow-stage"><span class="flow-stage-num">01</span><div><strong>The friction</strong><span>${s.problemShort}</span></div><span class="flow-tag">${s.sector}</span></div><div class="flow-stage"><span class="flow-stage-num">02</span><div><strong>The lever</strong><span>${s.leverShort}</span></div><span class="flow-tag">UX craft</span></div></div></div><dl class="case-facts"><div class="case-fact"><dt>Role</dt><dd>${s.role}</dd></div><div class="case-fact"><dt>Sector</dt><dd>${s.sector}</dd></div><div class="case-fact"><dt>Focus</dt><dd>${s.focus}</dd></div></dl><div class="case-narrative"><div><h4>The friction</h4><p>${s.challenge}</p></div><div><h4>The approach</h4><p>${s.approach}</p></div><div><h4>The result</h4><p>${s.outcome}</p></div></div>`}
-        <p class="honesty-note" style="margin-top:0;">Selected professional experience and illustrative previews. Not represented as a UX Reflections client engagement.</p>`;
+          ? `<div class="artifact-frame"><div class="artifact-caption">Key structural &amp; UX decisions powering ${s.title}.</div><div class="flow-diagram">${s.steps.map((st) => `<div class="flow-stage"><span class="flow-stage-num">${st.n}</span><div><strong>${st.title}</strong><span>${st.desc}</span></div><span class="flow-tag">${st.tag}</span></div>`).join('')}</div></div>`
+          : `<div class="drawer-shot-frame"><img src="${s.image}" alt="${s.title} live website screenshot" loading="lazy"></div><dl class="case-facts"><div class="case-fact"><dt>Role</dt><dd>${s.role}</dd></div><div class="case-fact"><dt>Sector</dt><dd>${s.sector}</dd></div><div class="case-fact"><dt>Live URL</dt><dd><a class="plate-link" href="${s.liveUrl}" target="_blank" rel="noopener noreferrer">${s.domain} ↗</a></dd></div></dl><div class="case-narrative"><div><h4>The brief</h4><p>${s.challenge}</p></div><div><h4>The craft</h4><p>${s.approach}</p></div><div><h4>Key highlights</h4><ul class="drawer-highlight-list">${s.highlights.map((h) => `<li>${h}</li>`).join('')}</ul></div></div>`}
+        <p class="honesty-note" style="margin-top:4px;">Captured directly from the live production URL. Click “Visit live site” below to explore it interactively.</p>`;
       $$('[data-tab]', dBody).forEach((b) => b.addEventListener('click', () => render(b.dataset.tab)));
     };
     render('overview');
@@ -853,13 +946,20 @@
     $('.drawer-close', drawer)?.focus();
   }
   if (drawer) drawer.inert = true;
+  $$('[data-case-trigger]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openDrawer(btn.dataset.caseTrigger, btn);
+    });
+  });
   $$('[data-case-open]').forEach((el) => {
     el.addEventListener('click', (e) => {
-      if (e.target.closest('a[href]')) return;
+      if (e.target.closest('a[href], button')) return;
       openDrawer(el.dataset.caseOpen, el);
     });
     el.addEventListener('keydown', (e) => {
-      if (e.target.closest('a[href]')) return;
+      if (e.target.closest('a[href], button')) return;
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDrawer(el.dataset.caseOpen, el); }
     });
   });
