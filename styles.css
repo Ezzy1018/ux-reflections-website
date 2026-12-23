@@ -112,6 +112,97 @@ input, textarea, select { font: inherit; color: inherit; }
   height: 100%;
   display: block;
 }
+
+/* Cursor-spotlight layered photographic hero backdrop (index.html) */
+.bg-stage-spotlight {
+  --bg-scroll: 0;
+  --spot-x: -999px;
+  --spot-y: -999px;
+  --spot-r: 260px;
+  background: var(--bg);
+}
+.bg-spot-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: scale(calc(1 + var(--bg-scroll) * 0.02));
+  filter: blur(calc(var(--bg-scroll) * 4.5px));
+  opacity: calc(1 - var(--bg-scroll) * 0.32);
+  will-change: transform, filter, opacity;
+}
+.bg-spot-base,
+.bg-spot-reveal-img {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+.bg-spot-base {
+  z-index: 10;
+  background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85");
+  filter: grayscale(1) contrast(1.08) brightness(0.76);
+}
+.bg-spot-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: calc(1 - var(--bg-scroll) * 0.55);
+  -webkit-mask-image: radial-gradient(
+    circle var(--spot-r) at var(--spot-x) var(--spot-y),
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 1) 40%,
+    rgba(255, 255, 255, 0.75) 60%,
+    rgba(255, 255, 255, 0.4) 75%,
+    rgba(255, 255, 255, 0.12) 88%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--spot-r) at var(--spot-x) var(--spot-y),
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 255, 255, 1) 40%,
+    rgba(255, 255, 255, 0.75) 60%,
+    rgba(255, 255, 255, 0.4) 75%,
+    rgba(255, 255, 255, 0.12) 88%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.bg-spot-reveal-img {
+  background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_201152_bba90a12-bf12-459f-91f0-51f237dbaf3b.png&w=1280&q=85");
+  filter: contrast(1.06) brightness(1.04);
+}
+.bg-stage-spotlight .hero-vignette {
+  z-index: 40;
+  background:
+    radial-gradient(78% 66% at 50% 48%, rgba(2, 2, 3, 0) 0%, rgba(2, 2, 3, 0.22) 78%, rgba(2, 2, 3, 0.54) 100%),
+    linear-gradient(180deg, rgba(2, 2, 3, 0.34) 0%, rgba(2, 2, 3, 0) 24%, rgba(2, 2, 3, 0) 78%, rgba(2, 2, 3, 0.42) 100%);
+}
+.bg-spot-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes heroZoom {
+  0% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+.hero-zoom {
+  animation: heroZoom 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@media (max-width: 767px) {
+  .bg-stage-spotlight { --spot-r: 180px; }
+  .bg-spot-media { filter: blur(calc(var(--bg-scroll) * 3.5px)); }
+}
+@media (hover: none), (pointer: coarse) {
+  .bg-spot-reveal { display: none; }
+}
 main, .footer {
   position: relative;
   z-index: 1;
@@ -2427,8 +2518,223 @@ a.sub-card:hover {
   border-radius: 20px;
 }
 
+/* ---------------- contained 3D Folio monograph stage inside #work ---------------- */
+.folio-home-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 60vw, 660px);
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(64% 62% at 50% 34%, rgba(255, 255, 255, 0.06), transparent 68%),
+    radial-gradient(50% 48% at 15% 88%, rgba(160, 162, 170, 0.045), transparent 64%),
+    rgba(4, 4, 6, 0.86);
+  box-shadow: var(--glass-inset), 0 38px 92px -38px rgba(0, 0, 0, 0.94);
+  overflow: hidden;
+  isolation: isolate;
+}
+.folio-home-wordmark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(28px, 6vw, 56px);
+  z-index: 1;
+  text-align: center;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(92px, 19vw, 250px);
+  line-height: 0.84;
+  letter-spacing: -0.052em;
+  text-transform: uppercase;
+  color: rgba(246, 246, 247, 0.94);
+  user-select: none;
+  pointer-events: none;
+}
+.folio-home-subrow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(128px, 21vw, 272px);
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-inline: 24px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 244, 0.56);
+  pointer-events: none;
+}
+.folio-home-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  touch-action: manipulation;
+}
+.folio-home-hud {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  top: 18px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+.folio-home-hint {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(226, 226, 232, 0.58);
+}
+.folio-home-tooltip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(8, 8, 12, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0);
+  transition: opacity 0.2s var(--ease);
+  white-space: nowrap;
+}
+.folio-home-tooltip.is-on { opacity: 1; }
+.folio-home-tooltip b { color: rgba(246, 246, 247, 0.56); font-weight: 500; }
+
+/* Active Monograph Spotlight Bar below 3D Stage */
+.folio-spotlight {
+  position: relative;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: center;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background:
+    radial-gradient(64% 72% at 88% 10%, rgba(255, 255, 255, 0.07), transparent 62%),
+    linear-gradient(155deg, rgba(16, 16, 20, 0.74) 0%, rgba(7, 7, 10, 0.82) 100%);
+  box-shadow: var(--glass-inset), 0 28px 72px -34px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  isolation: isolate;
+}
+.folio-spotlight-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: #08080b;
+  z-index: 2;
+}
+.folio-spotlight-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.7s var(--ease);
+}
+.folio-spotlight-frame:hover img { transform: scale(1.03); }
+.folio-spotlight-frame:hover .showcase-peek { opacity: 1; transform: translateY(0); }
+.folio-spotlight-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.folio-spotlight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.folio-spotlight-copy .showcase-desc { max-width: 52ch; }
+
+/* Accessible 5-project index strip */
+.folio-index-strip {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.folio-index-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(10, 10, 13, 0.62);
+  text-align: left;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease), opacity 0.25s var(--ease), transform 0.25s var(--ease);
+}
+.folio-index-item:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+.folio-index-item.is-active {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: var(--glass-inset);
+}
+.folio-index-item.is-dim { opacity: 0.34; }
+.folio-index-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ivory-faint);
+}
+.folio-index-name {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.folio-index-cat {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: rgba(226, 226, 232, 0.56);
+}
+
 /* ---------------- responsive ---------------- */
 @media (max-width: 960px) {
+  .folio-home-stage { height: clamp(380px, 68vw, 500px); }
+  .folio-spotlight { grid-template-columns: 1fr; }
+  .folio-index-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .showcase-toolbar {
     border-radius: 22px;
     padding: 12px;
@@ -2476,6 +2782,13 @@ a.sub-card:hover {
 }
 
 @media (max-width: 760px) {
+  .folio-home-stage { height: 360px; border-radius: 22px; }
+  .folio-home-wordmark { top: 56px; font-size: clamp(68px, 24vw, 120px); }
+  .folio-home-subrow { top: 138px; font-size: 8.5px; gap: 6px 12px; padding-inline: 16px; }
+  .folio-home-hint { display: none; }
+  .folio-home-hud { justify-content: flex-end; top: 12px; left: 12px; right: 12px; }
+  .folio-index-strip { grid-template-columns: 1fr 1fr; }
+  .folio-spotlight-copy .showcase-domain { margin-left: 0 !important; width: 100%; }
   .nav-links, .nav-clock, .btn-nav { display: none; }
   .menu-btn { display: inline-block; }
   .nav { padding: 8px 10px 8px 16px; gap: 12px; }
@@ -2507,6 +2820,7 @@ a.sub-card:hover {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .hero-zoom { animation: none !important; transform: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }
   .manifesto-text .mw { color: var(--ivory) !important; }
 }

@@ -64,6 +64,105 @@
   }
 
   /* ------------------------------------------------------------------------
+     0. Cursor-Following Spotlight Hero Backdrop + Scroll Dim & Blur
+        Smoothly lerps a soft radial mask (R=260px) across the reveal layer
+        without canvas.toDataURL() stalls. Dims & blurs out behind sections
+        when scrolled down from the hero so it never competes with content.
+     ------------------------------------------------------------------------ */
+  const heroSpotlight = $('#heroSpotlight');
+  const heroSpotReveal = $('#heroSpotReveal');
+  if (heroSpotlight) {
+    const heroSection = $('#top');
+    let heroH = heroSection ? heroSection.offsetHeight : window.innerHeight;
+    let scrollProgress = 0;
+    let scrollRaf = 0;
+    let spotRaf = 0;
+    let vis = !document.hidden;
+    const mouse = { x: -999, y: -999 };
+    const smooth = { x: -999, y: -999 };
+    let hasPointer = false;
+
+    const updateHeroMetrics = () => {
+      heroH = Math.max(320, heroSection ? heroSection.offsetHeight : window.innerHeight);
+    };
+
+    const paintScroll = () => {
+      scrollRaf = 0;
+      const start = heroH * 0.08;
+      const end = heroH * 0.9;
+      scrollProgress = clamp((window.scrollY - start) / Math.max(1, end - start), 0, 1);
+      heroSpotlight.style.setProperty('--bg-scroll', scrollProgress.toFixed(4));
+      if (scrollProgress >= 0.99 && spotRaf) {
+        cancelAnimationFrame(spotRaf);
+        spotRaf = 0;
+      } else if (hasPointer && scrollProgress < 0.99 && vis && !reduce && fine && !spotRaf) {
+        spotRaf = requestAnimationFrame(stepSpotlight);
+      }
+    };
+
+    const queueScroll = () => {
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(paintScroll);
+    };
+
+    const stepSpotlight = () => {
+      spotRaf = 0;
+      if (!vis || reduce || !fine || !heroSpotReveal || scrollProgress >= 0.99) return;
+      smooth.x += (mouse.x - smooth.x) * 0.1;
+      smooth.y += (mouse.y - smooth.y) * 0.1;
+      heroSpotlight.style.setProperty('--spot-x', `${smooth.x.toFixed(1)}px`);
+      heroSpotlight.style.setProperty('--spot-y', `${smooth.y.toFixed(1)}px`);
+      if (Math.abs(mouse.x - smooth.x) > 0.25 || Math.abs(mouse.y - smooth.y) > 0.25) {
+        spotRaf = requestAnimationFrame(stepSpotlight);
+      }
+    };
+
+    updateHeroMetrics();
+    paintScroll();
+    window.addEventListener('resize', () => {
+      updateHeroMetrics();
+      queueScroll();
+    }, { passive: true });
+    window.addEventListener('scroll', queueScroll, { passive: true });
+
+    if (heroSpotReveal && fine && !reduce) {
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        if (!hasPointer) {
+          hasPointer = true;
+          smooth.x = e.clientX;
+          smooth.y = e.clientY;
+          heroSpotlight.style.setProperty('--spot-x', `${smooth.x.toFixed(1)}px`);
+          heroSpotlight.style.setProperty('--spot-y', `${smooth.y.toFixed(1)}px`);
+        }
+        if (vis && scrollProgress < 0.99 && !spotRaf) {
+          spotRaf = requestAnimationFrame(stepSpotlight);
+        }
+      }, { passive: true });
+
+      document.addEventListener('pointerleave', () => {
+        mouse.x = -999;
+        mouse.y = -999;
+        smooth.x = -999;
+        smooth.y = -999;
+        hasPointer = false;
+        heroSpotlight.style.setProperty('--spot-x', '-999px');
+        heroSpotlight.style.setProperty('--spot-y', '-999px');
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        vis = !document.hidden;
+        if (vis && hasPointer && scrollProgress < 0.99 && !spotRaf) {
+          spotRaf = requestAnimationFrame(stepSpotlight);
+        } else if (!vis && spotRaf) {
+          cancelAnimationFrame(spotRaf);
+          spotRaf = 0;
+        }
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      1. Interactive 3D Monochrome Frosted-Glass Ovals (Lightweight WebGL SDF)
         Zero external libraries (no 600KB Three.js payload), instant paint,
         capped DPR, early-out bounding sphere, pauses offscreen.
@@ -850,30 +949,30 @@
         { n: '04', title: 'Partner strip', desc: 'Monochrome client/partner mark row grounds the opening viewport with authority.', tag: 'Trust' }
       ]
     },
-    'f1-pointcloud': {
-      meta: 'Creative Tech · 3D WebGL · Live Production',
-      title: 'F1 — Point Cloud Garage',
-      href: `${ROOT}work/f1-pointcloud.html`,
-      liveUrl: 'https://f1-pointcloud.vercel.app/',
-      domain: 'f1-pointcloud.vercel.app',
-      image: `${ROOT}assets/work/f1-pointcloud.jpg`,
-      role: 'Interactive 3D UX & WebGL Engineering',
-      sector: 'Motorsport / Creative Technology',
-      focus: 'Real-time point cloud garage',
-      summaryLine: 'Interactive 2024 Red Bull RB20 surface-sampled point cloud study with live telemetry.',
-      challenge: 'Complex 3D CAD assemblies are rarely joyful to inspect on the web. The goal was to make an engineering-grade F1 study feel dramatic, intuitive, and responsive inside a browser.',
-      approach: 'Built an obsidian garage HUD housing 0.60M–1.40M surface-sampled points with drag orbit, scroll zoom, click-to-explode component index, livery mode, and aerodynamic telemetry readouts.',
-      outcome: 'An unforgettable interactive showcase turning dense automotive geometry into an inviting tactile browser experience.',
+    'easy-loans': {
+      meta: 'Fintech · Loan Advisory · Live Production',
+      title: 'Easy Loans',
+      href: `${ROOT}work/easy-loans.html`,
+      liveUrl: 'https://your-loan-angel.lovable.app/',
+      domain: 'your-loan-angel.lovable.app',
+      image: `${ROOT}assets/work/easy-loans.jpg`,
+      role: 'UX Strategy, UI & Web Build',
+      sector: 'Fintech / Loan Consultancy',
+      focus: 'Document-first trust & EMI calculators',
+      summaryLine: 'Delhi NCR loan consultancy platform with EMI & FOIR calculators and direct WhatsApp screening.',
+      challenge: 'Most loan websites feel like aggressive lead-reselling funnels with vague claims. Borrowers with GPA property papers or past bank rejections needed transparent guidance and immediate human trust.',
+      approach: 'Paired deep forest charcoal and warm editorial photography with crisp electric-lime actions, 460+ Google review proof, a 5-step document roadmap, and privacy-first browser-only EMI & FOIR calculators.',
+      outcome: 'A grounded advisory presence covering 8 loan products across 13 Delhi NCR micro-markets — guiding visitors straight into informed WhatsApp, phone, or Rohini office consultations.',
       highlights: [
-        '0.60M–1.40M point cloud density slider in real time',
-        'Interactive part-by-part explode & component index',
-        'Livery mode, auto-rotate, drag orbit & aero telemetry'
+        '8 structured loan pathways including GPA Property & Low CIBIL',
+        'Browser-only EMI & FOIR eligibility calculators with WhatsApp handoff',
+        '13 Delhi NCR colony micro-markets paired with Rohini office trust cues'
       ],
       steps: [
-        { n: '01', title: 'Cinematic entry', desc: 'Streamlined loading progress bar hands cleanly into the live 3D garage.', tag: 'Atmosphere' },
-        { n: '02', title: 'Spatial telemetry HUD', desc: 'Big-number metrics (Cloud Density, Drag, Downforce) frame the car without blocking it.', tag: 'UI Craft' },
-        { n: '03', title: 'Exploded inspection', desc: 'Click any individual component or trigger Explode All to study assembly geometry.', tag: 'Interactivity' },
-        { n: '04', title: 'Live visual controls', desc: 'Toggle Livery Mode, Auto-rotate, or Reset View directly from top-right pill controls.', tag: 'Control' }
+        { n: '01', title: 'Candid hero positioning', desc: '“The loan file your bank kept saying no to.” speaks directly to declined and GPA property borrowers.', tag: 'Clarity' },
+        { n: '02', title: 'Above-the-fold proof strip', desc: '17+ years, 20+ banking partners, 5.0★ from 460+ Google reviews, and 6-day office availability build instant trust.', tag: 'Proof' },
+        { n: '03', title: 'Zero-storage calculators', desc: 'Interactive EMI and FOIR eligibility sliders run purely in-browser and pre-fill a WhatsApp enquiry summary.', tag: 'Utility' },
+        { n: '04', title: 'Process & checklist clarity', desc: '5-step underwriting flow paired with a 6-document checklist removes anxiety before first contact.', tag: 'Conversion' }
       ]
     }
   };
@@ -946,6 +1045,8 @@
     $('.drawer-close', drawer)?.focus();
   }
   if (drawer) drawer.inert = true;
+  window.UXR_CASE_STUDIES = CASE_STUDIES;
+  window.UXR_OPEN_CASE = openDrawer;
   $$('[data-case-trigger]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
